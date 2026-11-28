@@ -58,15 +58,18 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
     this.socialLogin.google.googleSecret = googleSecret;
 
     this.superUsersEmails = [
-      // DEFAULT_EMAIL,
-      ...(await ENV_ANGULAR_NODE_APP_CONFIG_SUPER_USERS()).split(','),
+      ...(
+        (await ENV_ANGULAR_NODE_APP_CONFIG_SUPER_USERS()) || DEFAULT_EMAIL
+      ).split(','),
     ];
 
     console.log(`active super users  "${this.superUsersEmails.join(',')}" `);
 
     this.administratorsEmails = [
-      // DEFAULT_EMAIL,
-      ...(await ENV_ANGULAR_NODE_APP_CONFIG_ALWAYS_ADMINISTRATORS()).split(','),
+      ...(
+        (await ENV_ANGULAR_NODE_APP_CONFIG_ALWAYS_ADMINISTRATORS()) ||
+        DEFAULT_EMAIL
+      ).split(','),
     ];
 
     console.log(
@@ -74,10 +77,12 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
     );
 
     this.cookies.ACCESS_TOKEN_SECRET =
-      await ENV_ANGULAR_NODE_APP_CONFIG_ACCESS_TOKEN_SECRET();
+      (await ENV_ANGULAR_NODE_APP_CONFIG_ACCESS_TOKEN_SECRET()) ||
+      'ACCESS_TOKEN_SECRET';
 
     this.cookies.REFRESH_TOKEN_SECRET =
-      await ENV_ANGULAR_NODE_APP_CONFIG_REFRESH_TOKEN_SECRET();
+      (await ENV_ANGULAR_NODE_APP_CONFIG_REFRESH_TOKEN_SECRET()) ||
+      'REFRESH_TOKEN_SECRET';
     //#endregion
 
     // console.log('is localhost', this.isLocalhost);
