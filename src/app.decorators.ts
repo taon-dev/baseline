@@ -78,11 +78,11 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
 
     this.cookies.ACCESS_TOKEN_SECRET =
       (await ENV_ANGULAR_NODE_APP_CONFIG_ACCESS_TOKEN_SECRET()) ||
-      'ACCESS_TOKEN_SECRET-is-not-defined';
+      'ACCESS_TOKEN_SECRET-is-not-custom';
 
     this.cookies.REFRESH_TOKEN_SECRET =
       (await ENV_ANGULAR_NODE_APP_CONFIG_REFRESH_TOKEN_SECRET()) ||
-      'REFRESH_TOKEN_SECRET-is-not-defined';
+      'REFRESH_TOKEN_SECRET-is-not-custom';
     //#endregion
 
     // console.log('is localhost', this.isLocalhost);
