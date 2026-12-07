@@ -16,14 +16,15 @@ const env: Partial<EnvOptions> = {
   config: {
     microsoftClientIdForLogin: '',
     turnstileSiteKey: '',
-    superUsers: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:TR79AlZh5k15Lso7zNNYYQ==:wC/TMSe8ZyN28Upx:8F5D+6CQRpAUF7EFWV4+vmKNkFhbtwHCrFVJtWt1dhp3Mw==$$$TAON_ENCRYPTED_END$$$`,
-    alwaysAdministrators: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:5TinqbAJsfnQs7g3CLwJ3Q==:UcbQISQxRteu/12m:ckUeZGNHmAhjdlH/Mw80n8yQN3+A6vZSTl6VnUGddosmJw==$$$TAON_ENCRYPTED_END$$$`,
-    googleSecret: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:4moTiSx8jUAeRLb7dKOEAA==:jKZe0R0zvOebJkxA:3zKL5YYsExV2fiQ40pxd3A==$$$TAON_ENCRYPTED_END$$$`,
-    googleClientId: '',
-    ACCESS_TOKEN_SECRET: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:HgX9eG+o513lkXe0u5Mmhg==:uUnKbqvlvEzxKnB1:8KpXJSuRPoS/3UnrY9rOuJxDACbjj/dwwAxnTMBCcBAoHPmmaAbvKNy1WekSssDwNhYeVji4sx8RDbckXwXek8wLRb/KWlJpuIpyLgRLoRqCiNM=$$$TAON_ENCRYPTED_END$$$`,
-    REFRESH_TOKEN_SECRET: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:DX8N1KlEi81sKFL4bGkRRQ==:ncVraiRjYkDmCsYM:r8N3NChvKxaol9e9d6viNJA+CSQwvf4vRMPQaT7ZdiFdfL2i24aOof2uReVczOx8UB1rlcflnS+/iU+n1V3dAUa1LhSYOHERFxNaYcA27hIq8AVr//A=$$$TAON_ENCRYPTED_END$$$`,
-    STRIPE_SECRET_KEY: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:FzmseWDkxt7yRuA/K4/FjQ==:BwG6YpDJ+L5m6wRp:NP0Yv/Mh+jbwJekzxBaOew==$$$TAON_ENCRYPTED_END$$$`,
-    STRIPE_WEBHOOK_KEY: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:FQ6H+njbnTOWJsxG1swyIA==:QlLya9W0RO64oOMv:c8J08mGyiGXfOhBQ7W9LGw==$$$TAON_ENCRYPTED_END$$$`,
+    superUsers: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:B7ofF/APe9q2IjLO0O4cEw==:L3sWm2neA5AqD980:BcEzd5TjV3g5Hv9oKit6+fPSOntUOoIlG+bXqwtTyr4jZA==$$$TAON_ENCRYPTED_END$$$`,
+    alwaysAdministrators: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:M4DeB/uNfLYyy/XvEe043g==:bh13CtUANqeNuVd1:Ta30rvOKncOY3V1cKYE2oXssQyXw21teuvyM+nj5UiX7Lw==$$$TAON_ENCRYPTED_END$$$`,
+    googleSecret: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:IiQ1s3y1bCIQ+HFHQgc8Fw==:2FuWwxLIbFGc667X:UQQHEhPLyiQKqgT4LzsPRvlLL4C+ZIl3JLIenfXhLb+gKOs9+Cq/RYDns90VyYB6u9ba$$$TAON_ENCRYPTED_END$$$`,
+    googleClientId:
+      '289576612173-2mh31b67pmq2qdes5jedno9tr1m542es.apps.googleusercontent.com',
+    ACCESS_TOKEN_SECRET: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:CN0RaKYmPh+IIpIxdn9nXQ==:+Tx3iqzErIdL8/Rh:+rJ7ZkAqpd3rjJh/HrGJYooh90invTwbba+cEKniwwB4NkvErvbbIAe4iQpgMrvG4jXeYWe+KTGau8v9HadAMzeq2eGXd+ecD/4=$$$TAON_ENCRYPTED_END$$$`,
+    REFRESH_TOKEN_SECRET: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:BKWzD9hFSl8wFnzRDGWTKw==:iusLWbctEN9dhdi4:KgUSsQWruX1jEyZXQUayWC26TTZdhDD6t7pGHJrk6X3SM+2S4xitZZ3N3QYfVKXoCl3+cmR4GqHQhjrxRwRRyHB7FXV6$$$TAON_ENCRYPTED_END$$$`,
+    STRIPE_SECRET_KEY: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:cb8TgrC18um6DCLbuw4q8g==:U4ZGfeh85yz9qzwc:6K1Xzs08Ln4UzdWYNVi6uB8steA+cuLZVJ3z+Lh6X23pV298LuxCxIA3XH05d+pWCa2jMzg/oOaK7ICnMuxwU/pjWb8QlG28MrZiNpz3ZgvNyo+IDbkGet9GEWElbeAZag8VIoexSP3jQGrKcTqF0n7AgkoBGeBpX5QD$$$TAON_ENCRYPTED_END$$$`,
+    STRIPE_WEBHOOK_KEY: () => `$$$TAON_ENCRYPTED_START$$$v1:600000:pEWZlQFl9j+R1edBqXwhGA==:vbGN/wcVp+vlNQOl:rtBHF+tZmHcmNVF36ngiAaRJbehrwnQEfvvTWX1BCB9SzNPAzLxGGSbjyjq9/Yx6kRmFfh6E$$$TAON_ENCRYPTED_END$$$`,
   },
   loading: {
     preAngularBootstrap: {

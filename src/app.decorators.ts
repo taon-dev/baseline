@@ -78,11 +78,11 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
 
     this.cookies.ACCESS_TOKEN_SECRET =
       (await ENV_ANGULAR_NODE_APP_CONFIG_ACCESS_TOKEN_SECRET()) ||
-      'ACCESS_TOKEN_SECRET';
+      'ACCESS_TOKEN_SECRET-is-not-defined';
 
     this.cookies.REFRESH_TOKEN_SECRET =
       (await ENV_ANGULAR_NODE_APP_CONFIG_REFRESH_TOKEN_SECRET()) ||
-      'REFRESH_TOKEN_SECRET';
+      'REFRESH_TOKEN_SECRET-is-not-defined';
     //#endregion
 
     // console.log('is localhost', this.isLocalhost);
@@ -111,9 +111,11 @@ export class TaonECommerceCartProviderDecorator extends TaonECommerceCartProvide
   //#region @backend
   async _() {
     this.STRIPE_SECRET_KEY =
-      await ENV_ANGULAR_NODE_APP_CONFIG_STRIPE_SECRET_KEY();
+      (await ENV_ANGULAR_NODE_APP_CONFIG_STRIPE_SECRET_KEY()) ||
+      'secret stripe key is undefined';
     this.STRIPE_WEBHOOK_SECRET_KEY =
-      await ENV_ANGULAR_NODE_APP_CONFIG_STRIPE_WEBHOOK_KEY();
+      (await ENV_ANGULAR_NODE_APP_CONFIG_STRIPE_WEBHOOK_KEY()) ||
+      'secret stripe webhook key is undefined';
   }
   //#endregion
 }

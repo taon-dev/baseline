@@ -31,17 +31,16 @@ import {
   provideRouter,
   Router,
   RouterLinkActive,
-  RouterModule,
   RouterOutlet,
-  ActivatedRoute,
-  Routes,
-  Route,
   withHashLocation,
   withComponentInputBinding,
 } from '@angular/router';
+import { RouterModule, ActivatedRoute, Routes, Route } from '@angular/router'; // @browser
 import { provideServiceWorker } from '@angular/service-worker';
-import { provideServerRendering, withRoutes } from '@angular/ssr';
-import { RenderMode, ServerRoute } from '@angular/ssr';
+import { provideServerRendering } from '@angular/ssr';
+import { withRoutes } from '@angular/ssr'; // @browser
+import { RenderMode } from '@angular/ssr';
+import { ServerRoute } from '@angular/ssr'; // @browser
 import Aura from '@primeng/themes/aura'; // @browser
 import { MIGRATIONS_CLASSES_FOR_TaonAnalyticsAbstractContext } from '@taon-dev/analytics/src';
 import { TaonBaselineAbstractContext } from '@taon-dev/baseline/src';
@@ -68,7 +67,7 @@ import {
 } from '@taon-dev/session/src';
 import { TaonSessionButtonComponent } from '@taon-dev/session/src'; // @browser
 import { MIGRATIONS_CLASSES_FOR_TaonSudoAbstractContext } from '@taon-dev/sudo/src';
-import { TaonBaselineBackofficeOutletName } from '@taon-dev/ui/src'; // @browser
+import { injectNavigateTo, TaonBaselineBackofficeOutletName } from '@taon-dev/ui/src'; // @browser
 import { TaonDraggableButtonPanelComponent } from '@taon-dev/ui/src'; // @browser
 import { providePrimeNG } from 'primeng/config'; // @browser
 import { BehaviorSubject, Observable, map, switchMap } from 'rxjs';
@@ -77,7 +76,6 @@ import {
   TaonBaseContext,
   TAON_CONTEXT,
   EndpointContext,
-  TaonBaseAngularService,
   TaonEntity,
   StringColumn,
   TaonBaseAbstractEntity,
@@ -89,6 +87,7 @@ import {
   TaonContext,
   ClassHelpers,
 } from 'taon/src';
+import { TaonBaseAngularService } from 'taon/src'; // @browser
 import { TaonAdminService, TaonAdmin } from 'taon/src'; // @browser
 import { TaonStor } from 'taon-storage/src';
 import {
@@ -151,6 +150,8 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP, {
 })
 export class BaselineApp implements OnInit {
   t = t.for(this);
+
+  navigateTo = injectNavigateTo();
 
   appService = inject(AppService);
 
@@ -362,7 +363,7 @@ export const BaselineStartFunction = async (
   TranslationManager.Instance.visibleLanguages = ['en-US', 'pl-PL'];
   // await TranslationManager.Instance.changeGlobalLang('en-US');
 
-  // await TranslationManager.Instance.setOneLanguagePernament('en-US')
+  await TranslationManager.Instance.setOneLanguagePernament('en-US');
 
   //#region @browser
   TaonAdmin.init();

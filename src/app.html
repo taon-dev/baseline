@@ -21,17 +21,18 @@
   <!-- #region header -->
   <header header>
     <!-- <h1 class="ml-4 text-blue-200 text-4xl">Taon Baseline</h1> -->
-    <div class="flex flex-row">
+    <div
+      class="flex flex-row cursor-pointer header-only-hams mr-2"
+      (click)="navigateTo('/')">
       <img
-        routerLink="/"
         class="flex items-center justify-center rounded header-image-only-hamsters"
         src="/src/assets/shared/images/only-hamsters2.png"
         style="height: 150px" />
 
-      <h1
+      <!-- <h1
         class="ml-4 hidden items-center justify-center text-blue-200 md:flex text-5xl">
         Only Hamsters
-      </h1>
+      </h1> -->
     </div>
   </header>
 

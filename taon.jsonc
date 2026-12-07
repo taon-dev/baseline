@@ -44,7 +44,7 @@
       "askUserBeforeFinalAction": false,
       "envName": "cloudflare",
       "releaseType": "manual-cloudflare",
-      "taskName": "cloudflare",
+      "taskName": "cloudflare:prod",
     },
   ],
   "appId": "com.domain.example.baseline",

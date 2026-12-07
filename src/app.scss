@@ -1,5 +1,4 @@
 :host {
-
   @media (max-width: 1268px) {
     .header-image-only-hamsters {
       height: 100px !important;
@@ -10,5 +9,12 @@
     .header-image-only-hamsters {
       height: 50px !important;
     }
+  }
+}
+
+.header-only-hams {
+  opacity: 0.7;
+  &:hover {
+    opacity: 1;
   }
 }
