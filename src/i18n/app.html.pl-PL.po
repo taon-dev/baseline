@@ -13,6 +13,6 @@ msgstr ""
 msgid "Please login to use Taon Admin"
 msgstr ""
 
-#: src/app.html:65
+#: src/app.html:66
 msgid "Copyright"
 msgstr ""

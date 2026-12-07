@@ -45,7 +45,9 @@
       "envName": "cloudflare",
       "releaseType": "manual-cloudflare",
       "taskName": "cloudflare:prod",
+      "workerName": "only-ham-prod-973ba",
     },
   ],
   "appId": "com.domain.example.baseline",
+  "cloudFlareAccountSubdomain": "darekf77",
 }

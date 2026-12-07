@@ -67,7 +67,10 @@ import {
 } from '@taon-dev/session/src';
 import { TaonSessionButtonComponent } from '@taon-dev/session/src'; // @browser
 import { MIGRATIONS_CLASSES_FOR_TaonSudoAbstractContext } from '@taon-dev/sudo/src';
-import { injectNavigateTo, TaonBaselineBackofficeOutletName } from '@taon-dev/ui/src'; // @browser
+import {
+  injectNavigateTo,
+  TaonBaselineBackofficeOutletName,
+} from '@taon-dev/ui/src'; // @browser
 import { TaonDraggableButtonPanelComponent } from '@taon-dev/ui/src'; // @browser
 import { providePrimeNG } from 'primeng/config'; // @browser
 import { BehaviorSubject, Observable, map, switchMap } from 'rxjs';
