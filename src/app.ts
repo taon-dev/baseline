@@ -363,7 +363,6 @@ var BaselineContext = Taon.createContext(() => ({
 export const BaselineStartFunction = async (
   startParams?: Taon.StartParams,
 ): Promise<void> => {
-
   //#region @browser
   TranslationManager.Instance.visibleLanguages = ['en-US', 'pl-PL'];
   // await TranslationManager.Instance.changeGlobalLang('en-US');
