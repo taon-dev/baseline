@@ -349,7 +349,6 @@ var BaselineContext = Taon.createContext(() => ({
     // decorators
     [ClassHelpers.getName(SessionContext_1791132517216_initial)]:
       SessionContext_1791132517217_initial_decorator,
-    // ...MIGRATIONS_CLASSES_FOR_WwwMattbachataPl,
   },
 
   database: true,
