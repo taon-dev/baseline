@@ -1,12 +1,8 @@
 import type { EnvOptions } from 'tnp/src';
 
 /**
- * Use taon env:decode
- *
- * and default master password: taon
- *
+ * Use taon env:encode to encode raw variables
  */
-
 const env: Partial<EnvOptions> = {
   website: {
     domain: 'baseline.example.domain.com',
