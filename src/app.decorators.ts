@@ -205,8 +205,8 @@ export class TaonAuthContextRepositoryDecorator extends TaonAuthContextRepositor
     //#region @websqlFunc
 
     const context = await super.getContext(
-      userId,
-      sessionId,
+      userId!,
+      sessionId!,
       returnEmptyContext,
     );
     if (!userId) {

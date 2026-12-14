@@ -44,6 +44,7 @@ import { ServerRoute } from '@angular/ssr'; // @browser
 import Aura from '@primeng/themes/aura'; // @browser
 import { MIGRATIONS_CLASSES_FOR_TaonAnalyticsAbstractContext } from '@taon-dev/analytics/src';
 import { TaonBaselineAbstractContext } from '@taon-dev/baseline/src';
+import { AppService } from '@taon-dev/baseline/src'; // @browser
 import {
   CmsContext_1792506757808_applicaitonHooks,
   MIGRATIONS_CLASSES_FOR_TaonCmsAbstractContext,
@@ -113,7 +114,6 @@ import {
   TaonSessionProviderDecorator,
 } from './app.decorators';
 import { HOST_CONFIG } from './app.hosts';
-import { AppService } from './app.service'; // @browser
 import { ENV_ANGULAR_NODE_APP_BUILD_PWA_DISABLE_SERVICE_WORKER } from './lib/env/env.angular-node-app';
 
 // @placeholder-for-imports
@@ -185,7 +185,7 @@ export class BaselineApp implements OnInit {
 
   basePath!: string;
 
-  public context: TaonAuthContextEntityDecorator;
+  public context!: TaonAuthContextEntityDecorator;
 
   navItems: TaonSimpleLayoutNavItem[] = [
     {

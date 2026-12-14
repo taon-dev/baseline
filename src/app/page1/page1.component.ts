@@ -3,6 +3,7 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
+import { AppService } from '@taon-dev/baseline/src'; // @browser
 import { TaonCmsWebsiteFeatureApiService } from '@taon-dev/cms/src';
 import {
   TaonCourseComponent,
@@ -10,7 +11,6 @@ import {
 } from '@taon-dev/e-commerce/src';
 import { TaonUnderConstructionComponent } from '@taon-dev/ui/src';
 
-import { AppService } from '../../app.service';
 //#endregion
 
 @Component({
