@@ -1,3 +1,3 @@
-# only ham prod 973ba
+# only pups prod bf9a6
 
 This is custom taon cloudflare worker

@@ -58,25 +58,23 @@
       class="flex flex-row cursor-pointer header-only-hams mr-2"
       (click)="navigateTo('/')">
       <img
-        class="flex items-center justify-center rounded header-image-only-hamsters"
-        src="/src/assets/shared/images/only-hamsters2.png"
+        class="flex items-center justify-center rounded header-image-only-pups"
+        src="/src/assets/shared/images/image.png"
         style="height: 150px" />
 
-      <!-- <h1
-        class="ml-4 hidden items-center justify-center text-blue-200 md:flex text-5xl">
-        Only Hamsters
-      </h1> -->
+      <h1 class="ml-4 hidden items-center justify-center md:flex text-5xl">
+        <span class="text-blue-200"> Only</span>
+        <span style="color: #fea4b6">Puppies!</span>
+      </h1>
     </div>
   </header>
 
   <div
     class="mr-2 flex items-center justify-center"
     buttons>
-    @if (adminButtonsTemplate()) {
-    <ng-container [ngTemplateOutlet]="adminButtonsTemplate()" />
-    } @if (loginButtonsTemplate()) {
-    <ng-container [ngTemplateOutlet]="loginButtonsTemplate()" />
-    }
+    <ng-container [ngTemplateOutlet]="this.adminButtonsTemplate()" />
+
+    <ng-container [ngTemplateOutlet]="this.loginButtonsTemplate()" />
   </div>
   <div
     class="mx-auto flex w-full max-w-[900px] flex-col rounded px-2 py-3 md:px-5">

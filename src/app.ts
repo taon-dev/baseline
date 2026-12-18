@@ -118,6 +118,7 @@ import {
 } from './app.decorators';
 import { HOST_CONFIG } from './app.hosts';
 import { ENV_ANGULAR_NODE_APP_BUILD_PWA_DISABLE_SERVICE_WORKER } from './lib/env/env.angular-node-app';
+import { NgTemplateOutlet } from '@angular/common';
 
 // @placeholder-for-imports
 
@@ -145,6 +146,7 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP, {
     MatListModule,
     MatTabsModule,
     RouterModule,
+    NgTemplateOutlet,
     TranslateDirective,
     TaonDraggableButtonPanelComponent,
     TaonSessionButtonComponent,
@@ -216,18 +218,25 @@ export class BaselineApp implements OnInit {
   //#region constructor
   constructor() {
     effect(() => {
-      const adminButtonsTemplate = this.adminButtonsTemplate();
+      const adminButtonsTemplate = this.adminButtonsTemplate?.();
       this.appService.adminButtonsTemplate.set(
         (adminButtonsTemplate as any) ?? null,
       );
 
-      const loginButtonsTemplate = this.loginButtonsTemplate();
+      const loginButtonsTemplate = this.loginButtonsTemplate?.();
       this.appService.loginButtonsTemplate.set(
         (loginButtonsTemplate as any) ?? null,
       );
     });
   }
   //#endregion
+
+  get hasAccessToViewTaonAdminButton(): boolean {
+    return (
+      this.context?.isLocalhostBackend ||
+      this.context?.hasAccess?.toViewTaonAdminButton
+    );
+  }
 
   //#region methods / set context
   setContext(context: TaonAuthContextEntityDecorator): void {
@@ -258,7 +267,7 @@ export class BaselineApp implements OnInit {
     //Add 'implements OnInit' to the class.
     console.log(globalThis?.location.pathname);
     // TODO set below from 1000 to zero in production
-    void Taon.removeLoader(1000).then(() => {
+    void Taon.removeLoader().then(() => {
       this.itemsLoaded.set(true);
     });
   }

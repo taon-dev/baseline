@@ -8,8 +8,8 @@ import type { EnvOptions, EnvOptionsRequiredKeys } from 'tnp/src';
  */
 const env = {
   website: {
-    domain: 'baseline.example.domain.com',
-    title: 'Baseline',
+    domain: 'only-puppies.dev.taon',
+    title: 'Only Puppies',
     useDomain: true,
   },
   config: {
