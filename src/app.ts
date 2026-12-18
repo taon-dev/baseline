@@ -12,6 +12,9 @@ import {
   mergeApplicationConfig,
   provideZonelessChangeDetection,
   signal,
+  effect,
+  viewChild,
+  TemplateRef,
 } from '@angular/core'; // @browser
 import { Component } from '@angular/core'; // @browser
 import { VERSION, OnInit } from '@angular/core'; // @browser
@@ -64,6 +67,7 @@ import {
   SessionContext_1791132517216_initial,
   TaonAuthContextEntity,
   TaonAuthContextRepository,
+  TaonSessionConfig,
   TaonSessionProvider,
 } from '@taon-dev/session/src';
 import { TaonSessionButtonComponent } from '@taon-dev/session/src'; // @browser
@@ -105,7 +109,6 @@ import {
 import { Utils, UtilsOs } from 'tnp-core/src';
 
 import {
-  CmsContext_1792506757808_applicaitonHooks_decorator,
   SessionContext_1791132517217_initial_decorator,
   TaonAuthContextEntityDecorator,
   TaonAuthContextRepositoryDecorator,
@@ -152,7 +155,18 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP, {
   styleUrl: './app.scss',
 })
 export class BaselineApp implements OnInit {
+  //#region fields & getters
   t = t.for(this);
+
+  readonly adminButtonsTemplate = viewChild<TemplateRef<any>>(
+    'adminButtonsTemplate',
+  );
+
+  readonly loginButtonsTemplate = viewChild<TemplateRef<any>>(
+    'loginButtonsTemplate',
+  );
+
+  config: TaonSessionConfig = {};
 
   navigateTo = injectNavigateTo();
 
@@ -197,12 +211,32 @@ export class BaselineApp implements OnInit {
       path: 'page2',
     },
   ];
+  //#endregion
 
-  setContext(context: TaonAuthContextEntityDecorator) {
+  //#region constructor
+  constructor() {
+    effect(() => {
+      const adminButtonsTemplate = this.adminButtonsTemplate();
+      this.appService.adminButtonsTemplate.set(
+        (adminButtonsTemplate as any) ?? null,
+      );
+
+      const loginButtonsTemplate = this.loginButtonsTemplate();
+      this.appService.loginButtonsTemplate.set(
+        (loginButtonsTemplate as any) ?? null,
+      );
+    });
+  }
+  //#endregion
+
+  //#region methods / set context
+  setContext(context: TaonAuthContextEntityDecorator): void {
     this.context = context;
     this.appService.context.set(context);
   }
+  //#endregion
 
+  //#region methods / open settings dialog
   openDialog(
     enterAnimationDuration: string | number,
     exitAnimationDuration: string | number,
@@ -213,7 +247,9 @@ export class BaselineApp implements OnInit {
       exitAnimationDuration,
     });
   }
+  //#endregion
 
+  //#region hooks / on init
   ngOnInit(): void {
     this.basePath = BaselineClientRoutes.find(
       c => c.outlet === TaonBaselineBackofficeOutletName,
@@ -226,6 +262,7 @@ export class BaselineApp implements OnInit {
       this.itemsLoaded.set(true);
     });
   }
+  //#endregion
 }
 //#endregion
 //#endregion

@@ -4,15 +4,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/app.html:10
+#: src/app.html:11
 msgctxt "header-taon-admin"
 msgid "Hello [[ username ]]"
 msgstr ""
 
-#: src/app.html:15
+#: src/app.html:16
 msgid "Please login to use Taon Admin"
 msgstr ""
 
-#: src/app.html:66
+#: src/app.html:90
 msgid "Copyright"
 msgstr ""

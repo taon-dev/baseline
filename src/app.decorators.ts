@@ -1,8 +1,5 @@
 //#region imports
-import {
-  CmsContext_1792506757808_applicaitonHooks,
-  TaonCmsContentProvider,
-} from '@taon-dev/cms/src';
+import { TaonCmsContentProvider } from '@taon-dev/cms/src';
 import { TaonECommerceCartProvider } from '@taon-dev/e-commerce/src';
 import { TaonECommerceEntitlementEntity } from '@taon-dev/e-commerce/src';
 import { entitlementHasAccess } from '@taon-dev/e-commerce/src';
@@ -21,18 +18,6 @@ import {
 import { TaonEntity, TaonRepository } from 'taon/src';
 import { TaonProvider, TaonMigration } from 'taon/src';
 
-import { TaonCmsApplicationHook } from './app.hooks';
-import {
-  ENV_ANGULAR_NODE_APP_CONFIG_ACCESS_TOKEN_SECRET,
-  ENV_ANGULAR_NODE_APP_CONFIG_ALWAYS_ADMINISTRATORS,
-  ENV_ANGULAR_NODE_APP_CONFIG_GOOGLE_CLIENT_ID,
-  ENV_ANGULAR_NODE_APP_CONFIG_GOOGLE_SECRET,
-  ENV_ANGULAR_NODE_APP_CONFIG_REFRESH_TOKEN_SECRET,
-  ENV_ANGULAR_NODE_APP_CONFIG_STRIPE_SECRET_KEY,
-  ENV_ANGULAR_NODE_APP_CONFIG_STRIPE_WEBHOOK_KEY,
-  ENV_ANGULAR_NODE_APP_CONFIG_SUPER_USERS,
-  ENV_ANGULAR_NODE_APP_WEBSITE_TITLE,
-} from './lib/env/env.angular-node-app';
 //#endregion
 
 const DEFAULT_EMAIL = 'darekf77@gmail.com';
@@ -44,22 +29,25 @@ const DEFAULT_EMAIL = 'darekf77@gmail.com';
 export class TaonSessionProviderDecorator extends TaonSessionProvider {
   constructor() {
     super();
-    this.socialLogin.google.enabled = true;
-    this.socialLogin.google.googleClientId =
-      ENV_ANGULAR_NODE_APP_CONFIG_GOOGLE_CLIENT_ID;
-
-    // TODO @REMOVE_THIS this is waiting for emails implementation
-    this.linkSocialAccountEmail = true;
   }
 
   async _() {
+    this.socialLogin.google.enabled = true;
+    this.socialLogin.google.googleClientId =
+      await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_CLIENT_ID;
+
+    // TODO this is waiting for emails implementation
+    this.linkSocialAccountEmail = true;
+
     //#region @backend
-    const googleSecret = await ENV_ANGULAR_NODE_APP_CONFIG_GOOGLE_SECRET();
+    const googleSecret =
+      await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_SECRET();
     this.socialLogin.google.googleSecret = googleSecret;
 
     this.superUsersEmails = [
       ...(
-        (await ENV_ANGULAR_NODE_APP_CONFIG_SUPER_USERS()) || DEFAULT_EMAIL
+        (await ENV_ANGULAR_NODE_APP.config.TAON_SESSION_SUPER_USERS()) ||
+        DEFAULT_EMAIL
       ).split(','),
     ];
 
@@ -67,7 +55,7 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
 
     this.administratorsEmails = [
       ...(
-        (await ENV_ANGULAR_NODE_APP_CONFIG_ALWAYS_ADMINISTRATORS()) ||
+        (await ENV_ANGULAR_NODE_APP.config.TAON_SESSION_ALWAYS_ADMINISTRATORS()) ||
         DEFAULT_EMAIL
       ).split(','),
     ];
@@ -77,11 +65,11 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
     );
 
     this.cookies.ACCESS_TOKEN_SECRET =
-      (await ENV_ANGULAR_NODE_APP_CONFIG_ACCESS_TOKEN_SECRET()) ||
+      (await ENV_ANGULAR_NODE_APP.config.ACCESS_TOKEN_SECRET()) ||
       'ACCESS_TOKEN_SECRET-is-not-custom';
 
     this.cookies.REFRESH_TOKEN_SECRET =
-      (await ENV_ANGULAR_NODE_APP_CONFIG_REFRESH_TOKEN_SECRET()) ||
+      (await ENV_ANGULAR_NODE_APP.config.REFRESH_TOKEN_SECRET()) ||
       'REFRESH_TOKEN_SECRET-is-not-custom';
     //#endregion
 
@@ -111,10 +99,10 @@ export class TaonECommerceCartProviderDecorator extends TaonECommerceCartProvide
   //#region @backend
   async _() {
     this.STRIPE_SECRET_KEY =
-      (await ENV_ANGULAR_NODE_APP_CONFIG_STRIPE_SECRET_KEY()) ||
+      (await ENV_ANGULAR_NODE_APP.config.STRIPE_SECRET_KEY()) ||
       'secret stripe key is undefined';
     this.STRIPE_WEBHOOK_SECRET_KEY =
-      (await ENV_ANGULAR_NODE_APP_CONFIG_STRIPE_WEBHOOK_KEY()) ||
+      (await ENV_ANGULAR_NODE_APP.config.STRIPE_WEBHOOK_KEY()) ||
       'secret stripe webhook key is undefined';
   }
   //#endregion
@@ -301,7 +289,7 @@ export class SessionContext_1791132517217_initial_decorator extends SessionConte
 })
 export class TaonCmsContentProviderDecorator extends TaonCmsContentProvider {
   async _(): Promise<void> {
-    this.siteName = ENV_ANGULAR_NODE_APP_WEBSITE_TITLE;
+    this.siteName = await ENV_ANGULAR_NODE_APP.website.title;
     this.requiredSlugs = [
       'shorts',
       'timetable',
@@ -311,18 +299,6 @@ export class TaonCmsContentProviderDecorator extends TaonCmsContentProvider {
       'taon-extended-priv',
     ];
     await super._();
-  }
-}
-//#endregion
-
-//#region applicaiton hooks
-
-@TaonMigration({
-  className: 'CmsContext_1792506757808_applicaitonHooks',
-})
-export class CmsContext_1792506757808_applicaitonHooks_decorator extends CmsContext_1792506757808_applicaitonHooks {
-  protected getApplicationHooks(): Record<string, string> {
-    return TaonCmsApplicationHook;
   }
 }
 //#endregion

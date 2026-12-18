@@ -1,21 +1,54 @@
 @if (itemsLoaded()) {
 
+<!-- #region header center template -->
 <ng-template #headerCenterTemplate>
   <span
     class="inline-block w-2 h-2 rounded-full mr-2"
-    [class.bg-green-500]="context?.user"
-    [class.bg-red-500]="!context?.user">
+    [class.bg-green-500]="context.user"
+    [class.bg-red-500]="!context.user">
   </span>
 
-  @if (context?.user) { {{ t.gettext( 'Hello [[ username ]]', { username:
-  context.user.username, }, 'header-taon-admin' ) }} } @else {
+  @if (context.user) { {{ t.gettext( 'Hello [[ username ]]', { username:
+  context.user.username }, 'header-taon-admin' ) }} } @else {
   <a
     href="javascript:void(0)"
     (click)="login()">
     {{ t.gettext('Please login to use Taon Admin') }}</a
   >
   }
+  <button
+    class="ml-2"
+    mat-icon-button
+    (click)="openDialog(200, 200)">
+    <mat-icon>settings</mat-icon>
+  </button>
 </ng-template>
+<!-- #endregion -->
+
+<!-- #region admin buttons tempalte  -->
+<ng-template #adminButtonsTemplate>
+  @if (hasAccessToViewTaonAdminButton) {
+  <taon-draggable-button-panel
+    title="Taon Admin"
+    [outlet]="outlet"
+    [headerCenterTemplate]="headerCenterTemplate"
+    [autoHideIcon]="false"
+    [context]="context"
+    [basePath]="basePath">
+    <router-outlet [name]="outlet" />
+  </taon-draggable-button-panel>
+  }
+</ng-template>
+<!-- #endregion -->
+
+<!-- #region login buttons template -->
+<ng-template #loginButtonsTemplate>
+  <taon-session-button
+    [config]="config"
+    [showLabels]="false"
+    (context)="setContext($event)" />
+</ng-template>
+<!-- #endregion -->
 
 <taon-simple-layout [navItems]="navItems">
   <!-- #region header -->
@@ -39,20 +72,11 @@
   <div
     class="mr-2 flex items-center justify-center"
     buttons>
-    @if(context?.hasAccess?.toViewTaonAdminButton) {
-    <taon-draggable-button-panel
-      title="Taon Admin"
-      [outlet]="outlet"
-      [context]="context"
-      [headerCenterTemplate]="headerCenterTemplate"
-      [basePath]="basePath">
-      <router-outlet [name]="outlet" />
-    </taon-draggable-button-panel>
+    @if (adminButtonsTemplate()) {
+    <ng-container [ngTemplateOutlet]="adminButtonsTemplate()" />
+    } @if (loginButtonsTemplate()) {
+    <ng-container [ngTemplateOutlet]="loginButtonsTemplate()" />
     }
-
-    <taon-session-button
-      [config]="config"
-      (context)="setContext($event)" />
   </div>
   <div
     class="mx-auto flex w-full max-w-[900px] flex-col rounded px-2 py-3 md:px-5">

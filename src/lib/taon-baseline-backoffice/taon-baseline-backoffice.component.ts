@@ -30,7 +30,7 @@ export class TaonBaselineBackofficeComponent {
   }
 
   appBottomLeftMenuFooter() {
-    return this.taonAdminContentFooterService.appBottomLeftMenuFooter()
+    return this.taonAdminContentFooterService.appBottomLeftMenuFooter();
   }
 
   currentTemplate() {

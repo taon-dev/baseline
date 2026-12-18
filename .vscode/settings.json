@@ -1,9 +1,7 @@
 {
   "json.schemas": [
     {
-      "fileMatch": [
-        "/taon.jsonc"
-      ],
+      "fileMatch": ["/taon.jsonc"],
       "url": "./taon-config.schema.json"
     }
   ],
@@ -60,10 +58,7 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": false
   },
-  "editor.rulers": [
-    80,
-    120
-  ],
+  "editor.rulers": [80, 120],
   "eslint.migration.2_x": "off",
   "eslint.enable": true,
   "prettier.enable": true,
@@ -80,9 +75,7 @@
   },
   "search.followSymlinks": false,
   "search.useIgnoreFiles": false,
-  "search.include": [
-    "**/src/**"
-  ],
+  "search.include": ["**/src/**"],
   "search.exclude": {
     "bin": true,
     "local_release": true,
@@ -187,6 +180,25 @@
     "vitest.config-browser.ts": true,
     "vitest.config-backend.ts": true,
     "vitest.setup-browser.ts": true,
-    "vitest-angular-resources.plugin.ts": true
+    "vitest-angular-resources.plugin.ts": true,
+    "native/android/capacitor.settings.gradle": true,
+    "native/android/app/capacitor.build.gradle": true,
+    "native/android/app/src/main/assets/public/": true,
+    "native/android/app/src/main/assets/capacitor.config.json": true,
+    "native/android/app/src/main/assets/capacitor.plugins.json": true,
+    "native/android/capacitor-cordova-android-plugins/": true,
+    "native/android/local.properties": true,
+    "native/android/.gradle/": true,
+    "native/android/build/": true,
+    "native/android/app/build/": true,
+    "native/android/.kotlin/": true,
+    "native/ios/App/CapApp-SPM/Package.swift": true,
+    "native/ios/App/CapApp-SPM/symlinks/": true,
+    "native/ios/App/App/public/": true,
+    "native/ios/App/App/capacitor.config.json": true,
+    "native/ios/App/CapApp-SPM/.build/": true,
+    "native/ios/App/build/": true,
+    "native/ios/DerivedData/": true,
+    "capacitor.config.ts": true
   }
 }
