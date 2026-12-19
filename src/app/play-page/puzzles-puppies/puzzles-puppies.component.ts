@@ -19,6 +19,7 @@ import { Taon } from 'taon/src';
 import { AppService } from '../../../lib/app.service';
 import { GameResultApiService } from '../../../lib/game-result/game-result.api.service';
 
+import { PuzzleCheatDetector } from './puzzle-cheat';
 import {
   formatDuration,
   isPuzzleSize,
@@ -26,6 +27,7 @@ import {
   moveTile,
   puzzleSizes,
   shufflePuzzle,
+  solvedPuzzle,
 } from './puzzle-game';
 import { readRecords, saveRecord } from './puzzle-records';
 
@@ -84,6 +86,10 @@ export class PuzzlesPuppiesComponent implements OnInit, OnDestroy {
 
   private startedAt: number | undefined;
 
+  private timePenaltyMs = 0;
+
+  private readonly cheatDetector = new PuzzleCheatDetector();
+
   private timer: ReturnType<typeof setInterval> | undefined;
 
   private boardObserver?: ResizeObserver;
@@ -133,6 +139,8 @@ export class PuzzlesPuppiesComponent implements OnInit, OnDestroy {
     }
     this.stopTimer();
     this.startedAt = undefined;
+    this.timePenaltyMs = 0;
+    this.cheatDetector.reset();
     this.elapsed.set(0);
     this.moves.set(0);
     this.completed.set(false);
@@ -141,6 +149,50 @@ export class PuzzlesPuppiesComponent implements OnInit, OnDestroy {
     this.storageError.set(false);
     this.submissionError.set(false);
     this.tiles.set([...this.initialTiles]);
+  }
+
+  onBoardClick(event: MouseEvent): void {
+    this.detectCheat(event);
+  }
+
+  onTileClick(tile: number, event: MouseEvent): void {
+    event.stopPropagation();
+    if (this.detectCheat(event) || this.cheatDetector.suppressMove) return;
+    this.move(tile);
+  }
+
+  private detectCheat(event: MouseEvent): boolean {
+    const touchClick =
+      typeof PointerEvent !== 'undefined' &&
+      event instanceof PointerEvent &&
+      event.pointerType === 'touch';
+    if (
+      this.completed() ||
+      !this.boardElement ||
+      (event.detail === 0 && !touchClick)
+    ) {
+      this.cheatDetector.reset();
+      return false;
+    }
+    const bounds = this.boardElement.getBoundingClientRect();
+    if (
+      !this.cheatDetector.tap(
+        event.clientX - bounds.left,
+        event.clientY - bounds.top,
+        bounds.width,
+        bounds.height,
+        Date.now(),
+      )
+    ) {
+      return false;
+    }
+
+    const tiles = solvedPuzzle(this.activeSize);
+    this.tiles.set(moveTile(tiles, this.activeSize, tiles.length - 2)!);
+    this.timePenaltyMs += 600000;
+    this.updateElapsed();
+    this.moves.update(value => value + 100);
+    return true;
   }
 
   move(tile: number): void {
@@ -209,9 +261,10 @@ export class PuzzlesPuppiesComponent implements OnInit, OnDestroy {
   }
 
   private updateElapsed(): void {
-    if (this.startedAt !== undefined) {
-      this.elapsed.set(Date.now() - this.startedAt);
-    }
+    this.elapsed.set(
+      (this.startedAt === undefined ? 0 : Date.now() - this.startedAt) +
+        this.timePenaltyMs,
+    );
   }
 
   private stopTimer(): void {

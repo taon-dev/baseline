@@ -46,6 +46,7 @@
       <div
         #board
         class="board"
+        (click)="onBoardClick($event)"
         [style.--board-height]="availableBoardHeight()"
         [attr.aria-label]="t.gettext('Sliding puzzle')">
         <div
@@ -78,7 +79,7 @@
               '%'
             "
             [attr.aria-label]="t.gettext('Move tile') + ' ' + tile"
-            (click)="move(tile)"></button>
+            (click)="onTileClick(tile, $event)"></button>
         }
         @if (completed()) {
           <div
