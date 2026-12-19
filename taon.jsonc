@@ -8,6 +8,7 @@
     "scripts": {},
   },
   "version": "v21",
+  "skipStoringNativeFolderInRepo": true,
   "shouldGenerateAutogenIndexFile": true,
   "generateTranslationsFor": ["en-US", "pl-PL"],
   "isomorphicDependenciesForNpmLib": [

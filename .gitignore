@@ -64,6 +64,7 @@
 /karma.conf.js
 /libpeerconnection.log
 /local_release
+/native
 /native/android/.gradle/
 /native/android/.kotlin/
 /native/android/app/build/
