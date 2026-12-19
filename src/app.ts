@@ -205,12 +205,12 @@ export class BaselineApp implements OnInit {
 
   navItems: TaonSimpleLayoutNavItem[] = [
     {
-      label: 'Page 1',
-      path: 'page1',
+      label: 'Play',
+      path: 'play',
     },
     {
-      label: 'Page 2',
-      path: 'page2',
+      label: 'Top Score',
+      path: 'top',
     },
   ];
   //#endregion
@@ -288,17 +288,19 @@ export const BaselineClientRoutes: Routes = [
   {
     path: '',
     loadChildren: () =>
-      import('./app/sample-app/sample-app.routes').then(m => m.SampleAppRoutes),
+      import('./app/main-page/main-page.routes').then(m => m.MainPageRoutes),
   },
   {
-    path: 'page1',
+    path: 'top',
     loadChildren: () =>
-      import('./app/page1/page1.routes').then(m => m.Page1Routes),
+      import('./app/top-score-page/top-score-page.routes').then(
+        m => m.TopScorePageRoutes,
+      ),
   },
   {
-    path: 'page2',
+    path: 'play',
     loadChildren: () =>
-      import('./app/page2/page2.routes').then(m => m.Page2Routes),
+      import('./app/play-page/play-page.routes').then(m => m.PlayPageRoutes),
   },
   {
     path: 'backoffice',

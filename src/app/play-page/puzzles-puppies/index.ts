@@ -1,0 +1,1 @@
+export * from './puzzles-puppies.component'; // @browser

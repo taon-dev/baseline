@@ -1,0 +1,1 @@
+export * from './top-score-page.component'; // @browser
