@@ -67,4 +67,5 @@
   ],
   "appId": "com.domain.example.baseline",
   "cloudFlareAccountSubdomain": "darekf77",
+  "useMobileNativeCapacitor": true,
 }
