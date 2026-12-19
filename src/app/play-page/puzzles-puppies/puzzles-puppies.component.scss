@@ -1,3 +1,135 @@
 :host {
   display: block;
 }
+.game {
+  color: #473957;
+}
+h1 {
+  margin: 0 0 0.5rem;
+  color: #d75883;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+select {
+  max-width: 10rem;
+  padding: 0.4rem;
+  border: 1px solid #d5bad0;
+  border-radius: 0.5rem;
+  background: white;
+}
+.play-area {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.board {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  position: relative;
+  flex: none;
+  width: min(1000px, calc(100% - 126px), var(--board-height));
+  aspect-ratio: 1;
+  background: #fae1eb;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+.tile,
+.empty-tile,
+.last-tile {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-sizing: border-box;
+  background-repeat: no-repeat;
+}
+.tile {
+  padding: 0;
+  cursor: pointer;
+  transition:
+    left 160ms ease,
+    top 160ms ease;
+}
+.tile:focus-visible {
+  outline: 3px solid #593ec1;
+  outline-offset: -3px;
+  z-index: 1;
+}
+.last-tile {
+  bottom: 0;
+  right: 0;
+  background-position: 100% 100%;
+}
+aside {
+  display: grid;
+  gap: 0.35rem;
+  width: 110px;
+  flex: none;
+  font-size: 0.85rem;
+}
+aside img {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+.completion-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #33223b88;
+}
+.completion {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: #e6f8e9;
+  box-shadow: 0 1rem 3rem #33223b44;
+}
+@media (max-width: 650px) {
+  .play-area {
+    position: relative;
+  }
+  .board {
+    width: min(1000px, calc(100% - 76px), var(--board-height));
+  }
+  aside {
+    width: 60px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .game {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+    gap: 0.25rem 1rem;
+  }
+  h1 {
+    grid-column: 1;
+    font-size: 1.15rem;
+  }
+  .controls {
+    grid-column: 1;
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+  }
+  .play-area {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+}

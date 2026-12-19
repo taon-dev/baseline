@@ -1,10 +1,8 @@
-//#region imports
-import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { Translation } from '@taon-dev/i18n/src';
 import { Taon } from 'taon/src';
-//#endregion
+
+import { PuzzlesPuppiesComponent } from './puzzles-puppies/puzzles-puppies.component';
 
 const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
 
@@ -13,8 +11,14 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
   templateUrl: './play-page.component.html',
   styleUrls: ['./play-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AsyncPipe, RouterOutlet],
+  imports: [PuzzlesPuppiesComponent],
 })
 export class PlayPageComponent {
   t = t.for(this);
+
+  readonly pictureUrls = [
+    Taon.asset('/src/assets/images/puppy1.png'),
+    Taon.asset('/src/assets/images/puppy2.png'),
+    Taon.asset('/src/assets/images/puppy3.png'),
+  ];
 }

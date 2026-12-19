@@ -1,4 +1,136 @@
-<router-outlet></router-outlet>
-<p>
-  {{ t.gettext('puzzles-puppies works!') }}
-</p>
+<section class="game">
+  <h1>{{ t.gettext('Puppy puzzle') }}</h1>
+  <div class="controls">
+    <label>
+      {{ t.gettext('Choose a puppy') }}
+      <select
+        [value]="selectedPicture"
+        (change)="selectedPicture = $any($event.target).value">
+        <option value="">{{ t.gettext('Select an image') }}</option>
+        @for (picture of pictureUrls; track picture; let index = $index) {
+          <option [value]="picture">
+            {{ t.gettext('Puppy') }} {{ index + 1 }}
+          </option>
+        }
+      </select>
+    </label>
+    <label>
+      {{ t.gettext('Puzzle size') }}
+      <select
+        [value]="selectedSize"
+        (change)="selectedSize = +$any($event.target).value">
+        @for (option of sizes; track option) {
+          <option [value]="option">{{ option }} × {{ option }}</option>
+        }
+      </select>
+    </label>
+    <button
+      mat-flat-button
+      type="button"
+      (click)="start()"
+      [disabled]="!selectedPicture">
+      {{ t.gettext('Start new game') }}
+    </button>
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="restart()"
+      [disabled]="!tiles().length">
+      {{ t.gettext('Restart') }}
+    </button>
+    <span>{{ t.gettext('Time') }}: {{ formatDuration(elapsed()) }}</span>
+    <span>{{ t.gettext('Moves') }}: {{ moves() }}</span>
+  </div>
+  @if (tiles().length) {
+    <div class="play-area">
+      <div
+        #board
+        class="board"
+        [style.--board-height]="availableBoardHeight()"
+        [attr.aria-label]="t.gettext('Sliding puzzle')">
+        <div
+          class="empty-tile"
+          aria-hidden="true"
+          [style.width.%]="100 / activeSize"
+          [style.height.%]="100 / activeSize"
+          [style.left.%]="((position(0) % activeSize) * 100) / activeSize"
+          [style.top.%]="
+            (Math.floor(position(0) / activeSize) * 100) / activeSize
+          "></div>
+        @for (tile of visibleTiles; track tile) {
+          <button
+            type="button"
+            class="tile"
+            [style.width.%]="100 / activeSize"
+            [style.height.%]="100 / activeSize"
+            [style.left.%]="((position(tile) % activeSize) * 100) / activeSize"
+            [style.top.%]="
+              (Math.floor(position(tile) / activeSize) * 100) / activeSize
+            "
+            [style.background-image]="'url(' + activePicture + ')'"
+            [style.background-size]="
+              activeSize * 100 + '% ' + activeSize * 100 + '%'
+            "
+            [style.background-position]="
+              (((tile - 1) % activeSize) * 100) / (activeSize - 1) +
+              '% ' +
+              (Math.floor((tile - 1) / activeSize) * 100) / (activeSize - 1) +
+              '%'
+            "
+            [attr.aria-label]="t.gettext('Move tile') + ' ' + tile"
+            (click)="move(tile)"></button>
+        }
+        @if (completed()) {
+          <div
+            class="last-tile"
+            [style.width.%]="100 / activeSize"
+            [style.height.%]="100 / activeSize"
+            [style.background-image]="'url(' + activePicture + ')'"
+            [style.background-size]="
+              activeSize * 100 + '% ' + activeSize * 100 + '%'
+            "></div>
+        }
+      </div>
+      <aside>
+        <span>{{ t.gettext('Original image') }}</span
+        ><img
+          [src]="activePicture"
+          [alt]="t.gettext('Original puppy picture')" />
+      </aside>
+    </div>
+  }
+  @if (showCompletion()) {
+    <div class="completion-backdrop">
+      <div
+        class="completion"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="t.gettext('Puzzle complete!')">
+        <strong>{{ t.gettext('Puzzle complete!') }}</strong>
+        <span
+          >{{ formatDuration(elapsed()) }} · {{ moves() }}
+          {{ t.gettext('moves') }}</span
+        >
+        @if (isPersonalBest()) {
+          <span>{{ t.gettext('New personal best!') }}</span>
+        }
+        <button
+          mat-flat-button
+          type="button"
+          (click)="showCompletion.set(false)">
+          {{ t.gettext('Close') }}
+        </button>
+      </div>
+    </div>
+  }
+  @if (storageError()) {
+    <p role="alert">
+      {{ t.gettext('Your result could not be saved on this device.') }}
+    </p>
+  }
+  @if (submissionError()) {
+    <p role="alert">
+      {{ t.gettext('Your result could not be submitted to the leaderboard.') }}
+    </p>
+  }
+</section>

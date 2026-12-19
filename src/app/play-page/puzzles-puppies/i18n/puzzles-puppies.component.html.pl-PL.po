@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:2
+msgid "Puppy puzzle"
+msgstr "Puzzle ze szczeniakami"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:5
+msgid "Choose a puppy"
+msgstr "Wybierz szczeniaka"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:9
+msgid "Select an image"
+msgstr "Wybierz obrazek"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:12
+msgid "Puppy"
+msgstr "Szczeniak"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:18
+msgid "Puzzle size"
+msgstr "Rozmiar puzzli"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:32
+msgid "Start new game"
+msgstr "Nowa gra"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:39
+msgid "Restart"
+msgstr "Zacznij ponownie"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:41
+msgid "Time"
+msgstr "Czas"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:42
+msgid "Moves"
+msgstr "Ruchy"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:50
+msgid "Sliding puzzle"
+msgstr "Przesuwane puzzle"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:80
+msgid "Move tile"
+msgstr "Przesuń kafelek"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:95
+msgid "Original image"
+msgstr "Oryginalny obrazek"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:98
+msgid "Original puppy picture"
+msgstr "Oryginalne zdjęcie szczeniaka"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:108
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:109
+msgid "Puzzle complete!"
+msgstr "Puzzle ułożone!"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:111
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:112
+msgid "moves"
+msgstr "ruchów"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:115
+msgid "New personal best!"
+msgstr "Nowy rekord osobisty!"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:121
+msgid "Close"
+msgstr "Zamknij"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:128
+msgid "Your result could not be saved on this device."
+msgstr "Nie udało się zapisać wyniku na tym urządzeniu."
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:133
+msgid "Your result could not be submitted to the leaderboard."
+msgstr "Nie udało się wysłać wyniku do rankingu."

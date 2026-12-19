@@ -1,4 +1,81 @@
-<router-outlet></router-outlet>
-<p>
-  {{ t.gettext('top-score-page works!') }}
-</p>
+<h1>{{ t.gettext('Top scores') }}</h1>
+<section>
+  <h2>{{ t.gettext('Global leaderboard') }}</h2>
+  <mat-form-field>
+    <mat-label>{{ t.gettext('Puzzle size') }}</mat-label>
+    <mat-select
+      [value]="size"
+      (selectionChange)="size = $event.value; load()">
+      @for (option of sizes; track option) {
+        <mat-option [value]="option">{{ option }} × {{ option }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  @if (loading()) {
+    <p>{{ t.gettext('Loading leaderboard...') }}</p>
+  } @else if (error()) {
+    <p role="alert">{{ t.gettext('Could not load the leaderboard.') }}</p>
+  } @else if (!entries().length) {
+    <p>{{ t.gettext('No scores yet.') }}</p>
+  } @else {
+    <table
+      mat-table
+      [dataSource]="entries()">
+      <ng-container matColumnDef="rank"
+        ><th
+          mat-header-cell
+          *matHeaderCellDef>
+          {{ t.gettext('Rank') }}
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let row; let i = index">
+          {{ i + 1 }}
+        </td></ng-container
+      >
+      <ng-container matColumnDef="player"
+        ><th
+          mat-header-cell
+          *matHeaderCellDef>
+          {{ t.gettext('Player') }}
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let row">
+          {{ row.displayName }}
+        </td></ng-container
+      >
+      <ng-container matColumnDef="time"
+        ><th
+          mat-header-cell
+          *matHeaderCellDef>
+          {{ t.gettext('Time') }}
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let row">
+          {{ formatDuration(row.durationMs) }}
+        </td></ng-container
+      >
+      <ng-container matColumnDef="moves"
+        ><th
+          mat-header-cell
+          *matHeaderCellDef>
+          {{ t.gettext('Moves') }}
+        </th>
+        <td
+          mat-cell
+          *matCellDef="let row">
+          {{ row.movesCount }}
+        </td></ng-container
+      >
+      <tr
+        mat-header-row
+        *matHeaderRowDef="columns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: columns"></tr>
+    </table>
+  }
+</section>
+<game-stats-table [isLoggedIn]="!!appService.context()?.user" />

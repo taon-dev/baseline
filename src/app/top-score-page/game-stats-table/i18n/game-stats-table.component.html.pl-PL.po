@@ -1,0 +1,49 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:2
+msgid "Personal records"
+msgstr "Rekordy osobiste"
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:8
+msgid "On this device"
+msgstr "Na tym urządzeniu"
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:15
+msgid "My account"
+msgstr "Moje konto"
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:21
+msgid "Could not read records on this device."
+msgstr "Nie udało się odczytać wyników na tym urządzeniu."
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:25
+msgid "Loading records..."
+msgstr "Ładowanie wyników..."
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:27
+msgid "Could not load your account records."
+msgstr "Nie udało się wczytać wyników konta."
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:39
+msgid "Rank"
+msgstr "Miejsce"
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:51
+msgid "Time"
+msgstr "Czas"
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:63
+msgid "Moves"
+msgstr "Ruchy"
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:75
+msgid "Date"
+msgstr "Data"
+
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:91
+msgid "No results yet."
+msgstr "Brak wyników."

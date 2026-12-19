@@ -1,3 +1,15 @@
 :host {
   display: block;
 }
+table {
+  width: 100%;
+}
+.record-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+h3 {
+  color: #d75883;
+  margin-bottom: 0.25rem;
+}

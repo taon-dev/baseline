@@ -7,6 +7,7 @@ export * from './app.service'; // @browser
 export * from './build-info._auto-generated_'; 
 export * from './my-organization-proj'; 
 export * from './start-cli'; 
+export * from './game-result/game-result-ranking'; 
 export * from './game-result/game-result.abstract.context'; 
 export * from './game-result/game-result.api.service'; // @browser
 export * from './game-result/game-result.config.service'; // @browser

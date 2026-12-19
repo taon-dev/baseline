@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app/top-score-page/top-score-page.component.html:1
+msgid "Top scores"
+msgstr ""
+
+#: src/app/top-score-page/top-score-page.component.html:3
+msgid "Global leaderboard"
+msgstr ""
+
+#: src/app/top-score-page/top-score-page.component.html:5
+msgid "Puzzle size"
+msgstr ""
+
+#: src/app/top-score-page/top-score-page.component.html:15
+msgid "Loading leaderboard..."
+msgstr ""
+
+#: src/app/top-score-page/top-score-page.component.html:17
+msgid "Could not load the leaderboard."
+msgstr ""
+
+#: src/app/top-score-page/top-score-page.component.html:19
+msgid "No scores yet."
+msgstr ""
+
+#: src/app/top-score-page/top-score-page.component.html:28
+msgid "Rank"
+msgstr ""
+
+#: src/app/top-score-page/top-score-page.component.html:40
+msgid "Player"
+msgstr ""
+
+#: src/app/top-score-page/top-score-page.component.html:52
+msgid "Time"
+msgstr ""
+
+#: src/app/top-score-page/top-score-page.component.html:64
+msgid "Moves"
+msgstr ""

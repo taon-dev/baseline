@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/game-result/game-result.controller.ts:38
+#: src/lib/game-result/game-result.controller.ts:95
+msgid "Authentication is required."
+msgstr "Wymagane jest zalogowanie."
+
+#: src/lib/game-result/game-result.controller.ts:60
+msgid "Invalid game result."
+msgstr "Nieprawidłowy wynik gry."
+
+#: src/lib/game-result/game-result.controller.ts:68
+msgid "This game has already been submitted."
+msgstr "Wynik tej gry został już wysłany."
+
+#: src/lib/game-result/game-result.controller.ts:118
+msgid "Invalid puzzle size."
+msgstr "Nieprawidłowy rozmiar puzzli."
+
+#: src/lib/game-result/game-result.controller.ts:133
+msgid "Puppy player"
+msgstr "Gracz"

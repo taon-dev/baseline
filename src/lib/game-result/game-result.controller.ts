@@ -1,66 +1,152 @@
-//#region imports
+import { TaonSessionRepository } from '@taon-dev/session/src';
 import {
-  Taon,
-  ClassHelpers,
-  TaonController,
-  TaonBaseCrudController,
-  Query,
+  Body,
   GET,
+  POST,
+  Query,
+  Taon,
+  TaonBaseCrudController,
+  TaonController,
 } from 'taon/src';
-import { _ } from 'tnp-core/src';
 
+import { topPlayers } from './game-result-ranking';
 import { GameResultEntity } from './game-result.entity';
-import { GameResultRepository } from './game-result.repository';
-import { Translation } from '@taon-dev/i18n/src';
-//#endregion
-
-const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
+import {
+  GameResultRecord,
+  GameResultSubmission,
+  LeaderboardEntry,
+} from './game-result.models';
 
 @TaonController<GameResultController>({
   className: 'GameResultController',
-  // allowedMethods: []
+  allowedMethods: ['submit', 'personalRecords', 'leaderboard'],
 })
-export class GameResultController extends TaonBaseCrudController<
-  GameResultEntity,
-  {
-    /* file upload query params type */
-  },
-  GameResultController
-> {
-  t = t;
+export class GameResultController extends TaonBaseCrudController<GameResultEntity> {
   entityClassResolveFn: () => typeof GameResultEntity = () => GameResultEntity;
 
-  private readonly gameResultRepository = this.inject(GameResultRepository);
+  private readonly sessionRepository = this.inject(TaonSessionRepository);
 
-  //#region methods / hello world
-  /**
-   * TODO remove this demo example method
-   */
-  @GET()
-  helloWord(@Query('yourName') yourName: string): Taon.Response<string> {
+  @POST()
+  submit(@Body() input: GameResultSubmission): Taon.Response<GameResultRecord> {
     //#region @websqlFunc
-    return async (req, res) => {
-      const numOfEntities = await this.db.count();
-      const numberOfEvenEntities =
-        await this.gameResultRepository.countEntitesWithEvenId();
-      return `Hello ${yourName || 'world'} from ${ClassHelpers.getName(GameResultController)}
-      controller..  ${numOfEntities} entites in db..
-      ${numberOfEvenEntities} entites with even ids (2,4,6,8 etc.)
-      `;
+    return async (req, res, { t }) => {
+      await this.sessionRepository.throwIfNotAuthenticated({ req, res });
+      const playerId = Number(req.userId);
+      if (!Number.isSafeInteger(playerId) || playerId <= 0) {
+        Taon.error({
+          status: 401,
+          message: t.gettext('Authentication is required.'),
+        });
+      }
+      if (
+        !input ||
+        typeof input.gameId !== 'string' ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+          input.gameId,
+        ) ||
+        !Number.isInteger(input.puzzleSize) ||
+        input.puzzleSize < 5 ||
+        input.puzzleSize > 10 ||
+        typeof input.pictureId !== 'string' ||
+        !input.pictureId.trim() ||
+        input.pictureId.length > 2048 ||
+        !Number.isSafeInteger(input.durationMs) ||
+        input.durationMs < 0 ||
+        input.durationMs > 2147483647 ||
+        !Number.isSafeInteger(input.movesCount) ||
+        input.movesCount < 1 ||
+        input.movesCount > 2147483647
+      ) {
+        Taon.error({ status: 400, message: t.gettext('Invalid game result.') });
+      }
+      const existing = await this.db.findOne({
+        where: { gameId: input.gameId },
+      });
+      if (existing) {
+        Taon.error({
+          status: 409,
+          message: t.gettext('This game has already been submitted.'),
+        });
+      }
+      const result = await this.db.save(
+        this.db.create({
+          playerId,
+          gameId: input.gameId,
+          puzzleSize: input.puzzleSize,
+          pictureId: input.pictureId,
+          durationMs: input.durationMs,
+          movesCount: input.movesCount,
+        }),
+      );
+      return this.toRecord(result);
     };
     //#endregion
   }
-  //#endregion
 
-  //#region methods / get all entities
   @GET()
-  getEntities(): Taon.Response<GameResultEntity[]> {
-    //#region @backendFunc
-    return async (req, res) => {
-      // @ts-ignore
-      return this.deploymentsRepository.find();
+  personalRecords(): Taon.Response<GameResultRecord[]> {
+    //#region @websqlFunc
+    return async (req, res, { t }) => {
+      await this.sessionRepository.throwIfNotAuthenticated({ req, res });
+      const playerId = Number(req.userId);
+      if (!Number.isSafeInteger(playerId) || playerId <= 0) {
+        Taon.error({
+          status: 401,
+          message: t.gettext('Authentication is required.'),
+        });
+      }
+      const records: GameResultRecord[] = [];
+      for (let puzzleSize = 5; puzzleSize <= 10; puzzleSize++) {
+        const results = await this.db.find({
+          where: { playerId, puzzleSize },
+          order: { durationMs: 'ASC', movesCount: 'ASC', id: 'ASC' },
+          take: 5,
+        });
+        records.push(...results.map(result => this.toRecord(result)));
+      }
+      return records;
     };
     //#endregion
   }
-  //#endregion
+
+  @GET()
+  leaderboard(@Query('size') size: number): Taon.Response<LeaderboardEntry[]> {
+    //#region @websqlFunc
+    return async (_req, _res, { t }) => {
+      const puzzleSize = Number(size);
+      if (!Number.isInteger(puzzleSize) || puzzleSize < 5 || puzzleSize > 10) {
+        Taon.error({ status: 400, message: t.gettext('Invalid puzzle size.') });
+      }
+      const results = await this.db.find({
+        where: { puzzleSize },
+        relations: { player: true },
+        order: { durationMs: 'ASC', movesCount: 'ASC', id: 'ASC' },
+      });
+      return topPlayers(
+        results
+          .filter(result => !!result.player)
+          .map(result => ({
+            playerId: result.playerId,
+            displayName:
+              result.player.username && !result.player.username.includes('@')
+                ? result.player.username
+                : t.gettext('Puppy player'),
+            durationMs: result.durationMs,
+            movesCount: result.movesCount,
+          })),
+      );
+    };
+    //#endregion
+  }
+
+  private toRecord(result: GameResultEntity): GameResultRecord {
+    return {
+      gameId: result.gameId,
+      puzzleSize: result.puzzleSize,
+      pictureId: result.pictureId,
+      durationMs: result.durationMs,
+      movesCount: result.movesCount,
+      createdAt: new Date(result.createdAt).toISOString(),
+    };
+  }
 }

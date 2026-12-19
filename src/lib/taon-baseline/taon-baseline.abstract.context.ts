@@ -9,6 +9,7 @@ import { TaonSessionAbstractContext } from '@taon-dev/session/src';
 import { TaonSudoAbstractContext } from '@taon-dev/sudo/src';
 import { createContext, TaonBaseContext } from 'taon/src';
 
+import { GameResultAbstractContext } from '../game-result/game-result.abstract.context';
 //#endregion
 
 export const TaonBaselineAbstractContext = createContext(() => ({
@@ -24,5 +25,6 @@ export const TaonBaselineAbstractContext = createContext(() => ({
     TaonAnalyticsAbstractContext,
     TaonMarketingAbstractContext,
     TaonSeoAbstractContext,
+    GameResultAbstractContext,
   },
 }));

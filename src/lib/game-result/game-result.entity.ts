@@ -1,31 +1,62 @@
-//#region imports
+import { TaonSessionUserEntity } from '@taon-dev/session/src';
 import {
-  CustomColumn,
   Column,
-  Taon,
+  CreateDateColumn,
+  Index,
+  JoinColumn,
+  ManyToOne,
   TaonBaseAbstractEntity,
   TaonEntity,
 } from 'taon/src';
-import { _ } from 'tnp-core/src';
-
-import { GameResultDefaultsValues } from './game-result.constants';
-//#endregion
 
 @TaonEntity<GameResultEntity>({
   className: 'GameResultEntity',
   createTable: true,
-  // defaultModelMapping: () => ({
-  //   nestedObjectField: ClassField,
-  //   nestedArrField: [ClassObjArrField],
-  // }),
 })
+//#region @websql
+@Index(['gameId'], { unique: true })
+@Index(['puzzleSize', 'durationMs', 'movesCount'])
+@Index(['playerId', 'puzzleSize', 'durationMs'])
+//#endregion
 export class GameResultEntity extends TaonBaseAbstractEntity<GameResultEntity> {
   //#region @websql
-  @CustomColumn({
-    type: 'varchar',
-    length: 100,
-    default: GameResultDefaultsValues.description,
-  })
+  @Column({ type: 'integer' })
   //#endregion
-  description?: string;
+  playerId!: number;
+
+  //#region @websql
+  @ManyToOne(() => TaonSessionUserEntity, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'playerId' })
+  //#endregion
+  player!: TaonSessionUserEntity;
+
+  //#region @websql
+  @Column({ type: 'varchar', length: 36 })
+  //#endregion
+  gameId!: string;
+
+  //#region @websql
+  @Column({ type: 'integer' })
+  //#endregion
+  puzzleSize!: number;
+
+  //#region @websql
+  @Column({ type: 'varchar', length: 2048 })
+  //#endregion
+  pictureId!: string;
+
+  //#region @websql
+  @Column({ type: 'integer' })
+  //#endregion
+  durationMs!: number;
+
+  //#region @websql
+  @Column({ type: 'integer' })
+  //#endregion
+  movesCount!: number;
+
+  //#region @websql
+  @CreateDateColumn()
+  //#endregion
+  createdAt!: Date;
 }

@@ -1,4 +1,95 @@
-<router-outlet></router-outlet>
-<p>
-  {{ t.gettext('game-stats-table works!') }}
-</p>
+<section>
+  <h2>{{ t.gettext('Personal records') }}</h2>
+  <div class="record-controls">
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="showServer.set(false)">
+      {{ t.gettext('On this device') }}
+    </button>
+    @if (isLoggedIn) {
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="loadServer()">
+        {{ t.gettext('My account') }}
+      </button>
+    }
+  </div>
+  @if (localError() && !showServer()) {
+    <p role="alert">
+      {{ t.gettext('Could not read records on this device.') }}
+    </p>
+  }
+  @if (loading() && showServer()) {
+    <p>{{ t.gettext('Loading records...') }}</p>
+  } @else if (error() && showServer()) {
+    <p role="alert">{{ t.gettext('Could not load your account records.') }}</p>
+  } @else {
+    @for (size of sizes; track size) {
+      <h3>{{ size }} × {{ size }}</h3>
+      @if (records(size).length) {
+        <table
+          mat-table
+          [dataSource]="records(size)">
+          <ng-container matColumnDef="rank"
+            ><th
+              mat-header-cell
+              *matHeaderCellDef>
+              {{ t.gettext('Rank') }}
+            </th>
+            <td
+              mat-cell
+              *matCellDef="let row; let i = index">
+              {{ i + 1 }}
+            </td></ng-container
+          >
+          <ng-container matColumnDef="time"
+            ><th
+              mat-header-cell
+              *matHeaderCellDef>
+              {{ t.gettext('Time') }}
+            </th>
+            <td
+              mat-cell
+              *matCellDef="let row">
+              {{ formatDuration(row.durationMs) }}
+            </td></ng-container
+          >
+          <ng-container matColumnDef="moves"
+            ><th
+              mat-header-cell
+              *matHeaderCellDef>
+              {{ t.gettext('Moves') }}
+            </th>
+            <td
+              mat-cell
+              *matCellDef="let row">
+              {{ row.movesCount }}
+            </td></ng-container
+          >
+          <ng-container matColumnDef="date"
+            ><th
+              mat-header-cell
+              *matHeaderCellDef>
+              {{ t.gettext('Date') }}
+            </th>
+            <td
+              mat-cell
+              *matCellDef="let row">
+              {{ row.createdAt | date: 'mediumDate' }}
+            </td></ng-container
+          >
+          <tr
+            mat-header-row
+            *matHeaderRowDef="columns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: columns"></tr>
+        </table>
+      } @else {
+        <p>{{ t.gettext('No results yet.') }}</p>
+      }
+    }
+  }
+</section>

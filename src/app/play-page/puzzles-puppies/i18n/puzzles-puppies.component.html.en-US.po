@@ -1,0 +1,83 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:2
+msgid "Puppy puzzle"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:5
+msgid "Choose a puppy"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:9
+msgid "Select an image"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:12
+msgid "Puppy"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:18
+msgid "Puzzle size"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:32
+msgid "Start new game"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:39
+msgid "Restart"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:41
+msgid "Time"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:42
+msgid "Moves"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:50
+msgid "Sliding puzzle"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:80
+msgid "Move tile"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:95
+msgid "Original image"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:98
+msgid "Original puppy picture"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:108
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:109
+msgid "Puzzle complete!"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:111
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:112
+msgid "moves"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:115
+msgid "New personal best!"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:121
+msgid "Close"
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:128
+msgid "Your result could not be saved on this device."
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:133
+msgid "Your result could not be submitted to the leaderboard."
+msgstr ""

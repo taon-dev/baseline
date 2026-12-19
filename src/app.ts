@@ -2,6 +2,7 @@
 import * as os from 'os'; // @backend
 
 import { AsyncPipe, JsonPipe, NgFor } from '@angular/common'; // @browser
+import { NgTemplateOutlet } from '@angular/common';
 import {
   inject,
   Injectable,
@@ -118,7 +119,7 @@ import {
 } from './app.decorators';
 import { HOST_CONFIG } from './app.hosts';
 import { ENV_ANGULAR_NODE_APP_BUILD_PWA_DISABLE_SERVICE_WORKER } from './lib/env/env.angular-node-app';
-import { NgTemplateOutlet } from '@angular/common';
+import { BaselineContext_1797720000000_game_results } from './lib/migrations/1797720000000_game_results';
 
 // @placeholder-for-imports
 
@@ -386,6 +387,7 @@ var BaselineContext = Taon.createContext(() => ({
       TaonAuthContextRepositoryDecorator,
   },
   migrations: {
+    BaselineContext_1797720000000_game_results,
     ...MIGRATIONS_CLASSES_FOR_TaonSessionAbstractContext,
     ...MIGRATIONS_CLASSES_FOR_TaonCmsAbstractContext,
     ...MIGRATIONS_CLASSES_FOR_TaonECommerceAbstractContext,
