@@ -14,7 +14,45 @@
 
 .header-only-hams {
   opacity: 0.7;
+  text-decoration: none;
+  transition: opacity 180ms ease;
+  &.active-home,
   &:hover {
     opacity: 1;
+  }
+}
+
+.active-navigation-link {
+  // text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.app-desktop-navigation a {
+  // text-decoration: underline;
+  text-decoration-color: transparent;
+  transition:
+    text-decoration-color 180ms ease,
+    opacity 180ms ease;
+
+  &.active-navigation-link {
+    text-decoration-color: currentColor;
+  }
+}
+
+.app-mobile-navigation {
+  display: none;
+}
+
+:host ::ng-deep taon-simple-layout > header > .mobile-menu {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .app-desktop-navigation {
+    display: none;
+  }
+
+  .app-mobile-navigation {
+    display: inline-flex;
   }
 }

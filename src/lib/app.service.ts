@@ -3,7 +3,9 @@ import { TaonAuthContextEntity } from '@taon-dev/session/src';
 
 @Injectable({ providedIn: 'root' })
 export class AppService<ENTITY = TaonAuthContextEntity> {
-  public readonly context = signal<ENTITY>(null as any);
+  public readonly context = signal<ENTITY | null>(null);
+
+  public readonly sessionError = signal(false);
 
   public readonly adminButtonsTemplate = signal<TemplateRef<any>>(null as any);
 

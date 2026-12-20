@@ -1,0 +1,1 @@
+export * from './only-puppies-text.component'; // @browser

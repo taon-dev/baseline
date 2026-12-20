@@ -26,6 +26,7 @@ import { MatDialog } from '@angular/material/dialog'; // @browser
 import { MatDividerModule } from '@angular/material/divider'; // @browser
 import { MatIconModule } from '@angular/material/icon'; // @browser
 import { MatListModule } from '@angular/material/list'; // @browser
+import { MatMenuModule } from '@angular/material/menu'; // @browser
 import { MatTabsModule } from '@angular/material/tabs'; // @browser
 import {
   provideClientHydration,
@@ -48,6 +49,7 @@ import { ServerRoute } from '@angular/ssr'; // @browser
 import Aura from '@primeng/themes/aura'; // @browser
 import { MIGRATIONS_CLASSES_FOR_TaonAnalyticsAbstractContext } from '@taon-dev/analytics/src';
 import { TaonBaselineAbstractContext } from '@taon-dev/baseline/src';
+import { OnlyPuppiesTextComponent } from '@taon-dev/baseline/src'; // @browser
 import { AppService } from '@taon-dev/baseline/src'; // @browser
 import {
   CmsContext_1792506757808_applicaitonHooks,
@@ -145,6 +147,7 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP, {
     MatDividerModule,
     MatButtonModule,
     MatListModule,
+    MatMenuModule,
     MatTabsModule,
     RouterModule,
     NgTemplateOutlet,
@@ -152,6 +155,7 @@ const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP, {
     TaonDraggableButtonPanelComponent,
     TaonSessionButtonComponent,
     TaonSimpleLayoutComponent,
+    OnlyPuppiesTextComponent,
     JsonPipe,
   ],
   templateUrl: './app.html',
@@ -240,9 +244,16 @@ export class BaselineApp implements OnInit {
   }
 
   //#region methods / set context
-  setContext(context: TaonAuthContextEntityDecorator): void {
+  setContext(context: TaonAuthContextEntityDecorator | null | undefined): void {
+    if (context === undefined) return;
+    if (context === null) {
+      this.appService.context.set(null);
+      this.appService.sessionError.set(true);
+      return;
+    }
     this.context = context;
     this.appService.context.set(context);
+    this.appService.sessionError.set(false);
   }
   //#endregion
 

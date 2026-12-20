@@ -42,6 +42,10 @@ export class GameStatsTableComponent implements OnInit, OnChanges {
 
   @Input() isLoggedIn = false;
 
+  @Input() size?: number;
+
+  @Input() showControls = true;
+
   private readonly injector = inject(Injector);
 
   private readonly destroyRef = inject(DestroyRef);
@@ -63,6 +67,10 @@ export class GameStatsTableComponent implements OnInit, OnChanges {
   readonly localError = signal(false);
 
   readonly formatDuration = formatDuration;
+
+  get displayedSizes(): readonly number[] {
+    return this.size === undefined ? this.sizes : [this.size];
+  }
 
   ngOnChanges(): void {
     if (!this.isLoggedIn) {

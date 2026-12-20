@@ -22,6 +22,9 @@ export * from './game-result/game-result.repository';
 export * from './game-result/game-result.subscriber'; 
 export * from './game-result/game-result.utils'; 
 export * from './game-result/game-result.validators'; 
+export * from './only-puppies-text/only-puppies-text.component'; // @browser
+export * from './only-puppies-text/only-puppies-text.models'; 
+export * from './only-puppies-text/only-puppies-text.routes'; // @browser
 export * from './taon-baseline/taon-baseline.abstract.context'; 
 export * from './taon-baseline-backoffice/taon-baseline-backoffice.component'; // @browser
 export * from './taon-baseline-backoffice/taon-baseline-backoffice.models'; 

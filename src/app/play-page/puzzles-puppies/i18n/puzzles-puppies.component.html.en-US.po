@@ -4,10 +4,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:2
-msgid "Puppy puzzle"
-msgstr ""
-
 #: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:5
 msgid "Choose a puppy"
 msgstr ""
@@ -80,4 +76,8 @@ msgstr ""
 
 #: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:134
 msgid "Your result could not be submitted to the leaderboard."
+msgstr ""
+
+#: src/app/play-page/puzzles-puppies/puzzles-puppies.component.html:2
+msgid "Puppy puzzle"
 msgstr ""

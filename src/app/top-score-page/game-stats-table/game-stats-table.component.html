@@ -1,33 +1,36 @@
 <section>
-  <h2>{{ t.gettext('Personal records') }}</h2>
-  <div class="record-controls">
-    <button
-      mat-stroked-button
-      type="button"
-      (click)="showServer.set(false)">
-      {{ t.gettext('On this device') }}
-    </button>
-    @if (isLoggedIn) {
+  @if (showControls) {
+    <h2>{{ t.gettext('Personal records') }}</h2>
+    <div class="record-controls">
       <button
         mat-stroked-button
         type="button"
-        (click)="loadServer()">
-        {{ t.gettext('My account') }}
+        (click)="showServer.set(false)">
+        {{ t.gettext('On this device') }}
       </button>
-    }
-  </div>
+      @if (isLoggedIn) {
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="loadServer()">
+          {{ t.gettext('My account') }}
+        </button>
+      }
+    </div>
+  }
   @if (localError() && !showServer()) {
     <p role="alert">
       {{ t.gettext('Could not read records on this device.') }}
     </p>
-  }
-  @if (loading() && showServer()) {
+  } @else if (loading() && showServer()) {
     <p>{{ t.gettext('Loading records...') }}</p>
   } @else if (error() && showServer()) {
     <p role="alert">{{ t.gettext('Could not load your account records.') }}</p>
   } @else {
-    @for (size of sizes; track size) {
-      <h3>{{ size }} × {{ size }}</h3>
+    @for (size of displayedSizes; track size) {
+      @if (showControls) {
+        <h3>{{ size }} × {{ size }}</h3>
+      }
       @if (records(size).length) {
         <table
           mat-table

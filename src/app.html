@@ -4,11 +4,11 @@
 <ng-template #headerCenterTemplate>
   <span
     class="inline-block w-2 h-2 rounded-full mr-2"
-    [class.bg-green-500]="context.user"
-    [class.bg-red-500]="!context.user">
+    [class.bg-green-500]="context?.user"
+    [class.bg-red-500]="!context?.user">
   </span>
 
-  @if (context.user) { {{ t.gettext( 'Hello [[ username ]]', { username:
+  @if (context?.user) { {{ t.gettext( 'Hello [[ username ]]', { username:
   context.user.username }, 'header-taon-admin' ) }} } @else {
   <a
     href="javascript:void(0)"
@@ -50,23 +50,41 @@
 </ng-template>
 <!-- #endregion -->
 
-<taon-simple-layout [navItems]="navItems">
+<taon-simple-layout>
   <!-- #region header -->
-  <header header>
+  <header
+    header
+    class="flex items-center">
     <!-- <h1 class="ml-4 text-blue-200 text-4xl">Taon Baseline</h1> -->
-    <div
+    <a
       class="flex flex-row cursor-pointer header-only-hams mr-2"
-      (click)="navigateTo('/')">
+      routerLink="/"
+      routerLinkActive="active-home"
+      [routerLinkActiveOptions]="{ exact: true }">
       <img
         class="flex items-center justify-center rounded header-image-only-pups"
         src="/src/assets/shared/images/image.png"
         style="height: 150px" />
 
-      <h1 class="ml-4 hidden items-center justify-center md:flex text-5xl">
-        <span class="text-blue-200"> Only</span>
-        <span style="color: #fea4b6">Puppies!</span>
-      </h1>
-    </div>
+      <only-puppies-text />
+    </a>
+    <nav
+      class="app-desktop-navigation"
+      mat-tab-nav-bar
+      [tabPanel]="mainPanel">
+      @for (item of navItems; track item.path) {
+      <a
+        mat-tab-link
+        [routerLink]="['/', item.path]"
+        routerLinkActive
+        #activeLink="routerLinkActive"
+        [active]="activeLink.isActive"
+        [class.active-navigation-link]="activeLink.isActive"
+        ariaCurrentWhenActive="page">
+        {{ item.label }}
+      </a>
+      }
+    </nav>
   </header>
 
   <div
@@ -75,17 +93,37 @@
     <ng-container [ngTemplateOutlet]="this.adminButtonsTemplate()" />
 
     <ng-container [ngTemplateOutlet]="this.loginButtonsTemplate()" />
+    <button
+      class="app-mobile-navigation"
+      mat-icon-button
+      [matMenuTriggerFor]="mobileNavigation"
+      [attr.aria-label]="t.gettext('Menu')">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <mat-menu #mobileNavigation="matMenu">
+      @for (item of navItems; track item.path) {
+      <a
+        mat-menu-item
+        [routerLink]="['/', item.path]"
+        routerLinkActive="active-navigation-link"
+        ariaCurrentWhenActive="page">
+        {{ item.label }}
+      </a>
+      }
+    </mat-menu>
   </div>
   <div
     class="mx-auto flex w-full max-w-[900px] flex-col rounded px-2 py-3 md:px-5">
-    <router-outlet></router-outlet>
+    <mat-tab-nav-panel #mainPanel>
+      <router-outlet></router-outlet>
+    </mat-tab-nav-panel>
   </div>
 </taon-simple-layout>
 
 <footer
   class="text-center p-4 w-full select-none"
   (click)="taonAdminService.enableDeveloperIf5Timetap()">
-  {{ t.gettext('Copyright') }} <strong>Taon.Dev</strong>
+  {{ t.gettext('Copyright') }} <strong>Agency.Taon.Dev</strong>
   {{ year }}
 </footer>
 }

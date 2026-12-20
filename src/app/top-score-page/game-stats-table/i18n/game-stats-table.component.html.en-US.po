@@ -4,46 +4,46 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:2
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:3
 msgid "Personal records"
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:8
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:9
 msgid "On this device"
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:15
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:16
 msgid "My account"
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:21
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:23
 msgid "Could not read records on this device."
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:25
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:26
 msgid "Loading records..."
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:27
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:28
 msgid "Could not load your account records."
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:39
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:42
 msgid "Rank"
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:51
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:54
 msgid "Time"
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:63
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:66
 msgid "Moves"
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:75
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:78
 msgid "Date"
 msgstr ""
 
-#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:91
+#: src/app/top-score-page/game-stats-table/game-stats-table.component.html:94
 msgid "No results yet."
 msgstr ""
