@@ -4,58 +4,58 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/app/top-score-page/top-score-page.component.html:1
-msgid "Top scores"
-msgstr "Najlepsze wyniki"
-
-#: src/app/top-score-page/top-score-page.component.html:3
+#: src/app/top-score-page/top-score-page.component.html:4
 msgid "Puzzle size"
 msgstr "Rozmiar puzzli"
 
-#: src/app/top-score-page/top-score-page.component.html:22
+#: src/app/top-score-page/top-score-page.component.html:23
 msgid "Global"
 msgstr "Globalny"
 
-#: src/app/top-score-page/top-score-page.component.html:30
+#: src/app/top-score-page/top-score-page.component.html:31
 msgid "On this device"
 msgstr "Na tym urządzeniu"
 
-#: src/app/top-score-page/top-score-page.component.html:36
+#: src/app/top-score-page/top-score-page.component.html:37
 msgid "Loading leaderboard..."
 msgstr "Ładowanie rankingu..."
 
-#: src/app/top-score-page/top-score-page.component.html:38
+#: src/app/top-score-page/top-score-page.component.html:39
 msgid "Could not load the leaderboard."
 msgstr "Nie udało się wczytać rankingu."
 
-#: src/app/top-score-page/top-score-page.component.html:43
+#: src/app/top-score-page/top-score-page.component.html:44
 msgid "Retry"
 msgstr "Spróbuj ponownie"
 
-#: src/app/top-score-page/top-score-page.component.html:46
+#: src/app/top-score-page/top-score-page.component.html:47
 msgid "No scores yet."
 msgstr "Brak wyników."
 
-#: src/app/top-score-page/top-score-page.component.html:55
+#: src/app/top-score-page/top-score-page.component.html:56
 msgid "Rank"
 msgstr "Miejsce"
 
-#: src/app/top-score-page/top-score-page.component.html:67
+#: src/app/top-score-page/top-score-page.component.html:68
 msgid "Player"
 msgstr "Gracz"
 
-#: src/app/top-score-page/top-score-page.component.html:79
+#: src/app/top-score-page/top-score-page.component.html:80
 msgid "Time"
 msgstr "Czas"
 
-#: src/app/top-score-page/top-score-page.component.html:91
+#: src/app/top-score-page/top-score-page.component.html:92
 msgid "Moves"
 msgstr "Ruchy"
 
-#: src/app/top-score-page/top-score-page.component.html:114
+#: src/app/top-score-page/top-score-page.component.html:115
 msgid "Could not load your session. Choose a tab to continue."
 msgstr "Nie udało się wczytać sesji. Wybierz zakładkę, aby kontynuować."
 
-#: src/app/top-score-page/top-score-page.component.html:117
+#: src/app/top-score-page/top-score-page.component.html:118
 msgid "Loading session..."
 msgstr "Ładowanie sesji..."
+
+#: src/app/top-score-page/top-score-page.component.html:1
+msgid "Top scores"
+msgstr "Najlepsze wyniki"
