@@ -48,7 +48,10 @@ import { RenderMode } from '@angular/ssr';
 import { ServerRoute } from '@angular/ssr'; // @browser
 import Aura from '@primeng/themes/aura'; // @browser
 import { MIGRATIONS_CLASSES_FOR_TaonAnalyticsAbstractContext } from '@taon-dev/analytics/src';
-import { TaonBaselineAbstractContext } from '@taon-dev/baseline/src';
+import {
+  MIGRATIONS_CLASSES_FOR_BaselineContext,
+  TaonBaselineAbstractContext,
+} from '@taon-dev/baseline/src';
 import { OnlyPuppiesTextComponent } from '@taon-dev/baseline/src'; // @browser
 import { AppService } from '@taon-dev/baseline/src'; // @browser
 import {
@@ -121,7 +124,6 @@ import {
 } from './app.decorators';
 import { HOST_CONFIG } from './app.hosts';
 import { ENV_ANGULAR_NODE_APP_BUILD_PWA_DISABLE_SERVICE_WORKER } from './lib/env/env.angular-node-app';
-import { BaselineContext_1797720000000_game_results } from './lib/migrations/1797720000000_game_results';
 
 // @placeholder-for-imports
 
@@ -398,7 +400,6 @@ var BaselineContext = Taon.createContext(() => ({
       TaonAuthContextRepositoryDecorator,
   },
   migrations: {
-    BaselineContext_1797720000000_game_results,
     ...MIGRATIONS_CLASSES_FOR_TaonSessionAbstractContext,
     ...MIGRATIONS_CLASSES_FOR_TaonCmsAbstractContext,
     ...MIGRATIONS_CLASSES_FOR_TaonECommerceAbstractContext,
@@ -406,6 +407,8 @@ var BaselineContext = Taon.createContext(() => ({
     ...MIGRATIONS_CLASSES_FOR_TaonMarketingAbstractContext,
     ...MIGRATIONS_CLASSES_FOR_TaonSeoAbstractContext,
     ...MIGRATIONS_CLASSES_FOR_TaonSudoAbstractContext,
+
+    ...MIGRATIONS_CLASSES_FOR_BaselineContext,
 
     // decorators
     [ClassHelpers.getName(SessionContext_1791132517216_initial)]:
