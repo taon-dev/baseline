@@ -48,6 +48,7 @@
       "taskName": "cloudflare:prod",
       "workerName": "only-pups-prod-bf9a6",
     },
+    // #region mobile prod release
     {
       "artifactName": "mobile-app",
       "askUserBeforeFinalAction": false,
@@ -64,6 +65,29 @@
       "targetMobile": "ios",
       "taskName": "ios",
     },
+    // #endregion
+    // #region install locally
+    {
+      "artifactName": "mobile-app",
+      "askUserBeforeFinalAction": false,
+      "envName": "prod",
+      "releaseType": "manual-taon",
+      "targetMobile": "android",
+      "taskName": "android:install",
+      "installLocally": true,
+      "skipTagGitPush": true,
+    },
+    {
+      "artifactName": "mobile-app",
+      "askUserBeforeFinalAction": false,
+      "envName": "prod",
+      "releaseType": "manual-taon",
+      "targetMobile": "ios",
+      "taskName": "ios:install",
+      "installLocally": true,
+      "skipTagGitPush": true,
+    },
+    // #endregion
   ],
   "appId": "com.domain.example.baseline",
   "cloudFlareAccountSubdomain": "darekf77",
