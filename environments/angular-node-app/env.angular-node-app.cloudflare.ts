@@ -11,7 +11,7 @@ const env: Partial<EnvOptions> = {
   },
   website: {
     ...baseEnv.website,
-    useDomain: false,
+    useDomain: true,
   },
 };
 export default env;

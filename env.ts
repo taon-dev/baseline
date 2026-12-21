@@ -8,7 +8,7 @@ import type { EnvOptions, EnvOptionsRequiredKeys } from 'tnp/src';
  */
 const env = {
   website: {
-    domain: 'only-puppies.dev.taon',
+    domain: 'only-puppies.taon.dev',
     title: 'Only Puppies',
     useDomain: true,
   },
