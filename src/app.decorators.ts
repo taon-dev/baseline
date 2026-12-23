@@ -27,23 +27,20 @@ const DEFAULT_EMAIL = 'darekf77@gmail.com';
   className: 'TaonSessionProvider',
 })
 export class TaonSessionProviderDecorator extends TaonSessionProvider {
-  constructor() {
-    super();
-  }
-
   async _() {
+    console.log('Initializing TaonSessionProviderDecorator');
     this.socialLogin.google.enabled = true;
     this.socialLogin.google.googleClientId =
       await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_CLIENT_ID;
 
     // TODO this is waiting for emails implementation
     this.linkSocialAccountEmail = true;
-
+    console.log('Link social account by email is enabled');
     //#region @backend
     const googleSecret =
       await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_SECRET();
     this.socialLogin.google.googleSecret = googleSecret;
-
+    console.log('Google secret is set');
     this.superUsersEmails = [
       ...(
         (await ENV_ANGULAR_NODE_APP.config.TAON_SESSION_SUPER_USERS()) ||
@@ -67,12 +64,13 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
     this.cookies.ACCESS_TOKEN_SECRET =
       (await ENV_ANGULAR_NODE_APP.config.ACCESS_TOKEN_SECRET()) ||
       'ACCESS_TOKEN_SECRET-is-not-custom';
-
+    console.log('Access token secret is set');
     this.cookies.REFRESH_TOKEN_SECRET =
       (await ENV_ANGULAR_NODE_APP.config.REFRESH_TOKEN_SECRET()) ||
       'REFRESH_TOKEN_SECRET-is-not-custom';
+    console.log('Refresh token secret is set');
     //#endregion
-
+    console.log('Cookies secrets are set');
     // console.log('is localhost', this.isLocalhost);
 
     if (this.isLocalhost) {
@@ -81,8 +79,9 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
     } else {
       this.login.diableLoginByEmail = true;
     }
-
+    console.log(`Login by email is ${this.login.diableLoginByEmail ? 'disabled' : 'enabled'}`);
     await super._();
+    console.log('TaonSessionProviderDecorator initialization complete');
   }
 }
 //#endregion
@@ -101,9 +100,11 @@ export class TaonECommerceCartProviderDecorator extends TaonECommerceCartProvide
     this.STRIPE_SECRET_KEY =
       (await ENV_ANGULAR_NODE_APP.config.STRIPE_SECRET_KEY()) ||
       'secret stripe key is undefined';
+    console.log('Stripe secret key is set');
     this.STRIPE_WEBHOOK_SECRET_KEY =
       (await ENV_ANGULAR_NODE_APP.config.STRIPE_WEBHOOK_KEY()) ||
       'secret stripe webhook key is undefined';
+    console.log('Stripe webhook secret key is set');
   }
   //#endregion
 }
@@ -289,7 +290,9 @@ export class SessionContext_1791132517217_initial_decorator extends SessionConte
 })
 export class TaonCmsContentProviderDecorator extends TaonCmsContentProvider {
   async _(): Promise<void> {
+    console.log('Initializing TaonCmsContentProviderDecorator');
     this.siteName = await ENV_ANGULAR_NODE_APP.website.title;
+    console.log(`Site name set to: ${this.siteName}`);
     this.requiredSlugs = [
       'shorts',
       'timetable',
@@ -298,7 +301,9 @@ export class TaonCmsContentProviderDecorator extends TaonCmsContentProvider {
       'taon-extended',
       'taon-extended-priv',
     ];
+    console.log(`Required slugs set to: ${this.requiredSlugs.join(', ')}`);
     await super._();
+    console.log('TaonCmsContentProviderDecorator initialization complete');
   }
 }
 //#endregion

@@ -48,6 +48,14 @@
       "taskName": "cloudflare:prod",
       "workerName": "only-pups-prod-bf9a6",
     },
+    {
+      "artifactName": "angular-node-app",
+      "askUserBeforeFinalAction": false,
+      "envName": "stage",
+      "releaseType": "manual-cloudflare",
+      "taskName": "cloudflare:stage",
+      "workerName": "pups-stage-7e3c2",
+    },
     // #region mobile prod release
     {
       "artifactName": "mobile-app",
