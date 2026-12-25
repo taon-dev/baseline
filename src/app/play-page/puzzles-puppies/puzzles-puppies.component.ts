@@ -121,6 +121,7 @@ export class PuzzlesPuppiesComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.selectedSize = isPuzzleSize(this.size) ? this.size : 5;
     this.selectedPicture = this.pictureUrls[0] || '';
+    this.start();
   }
 
   start(): void {

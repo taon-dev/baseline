@@ -1,5 +1,7 @@
 type Corner = 'top-left' | 'bottom-left' | 'bottom-right' | 'top-right';
 
+export const ENABLE_CHEATS = false;
+
 const sequence: Corner[] = [
   'top-left',
   'bottom-left',
@@ -31,6 +33,9 @@ export class PuzzleCheatDetector {
     height: number,
     now: number,
   ): boolean {
+    if (!ENABLE_CHEATS) {
+      return false;
+    }
     const corner = this.cornerAt(x, y, width, height);
     if (
       this.tapCount > 0 &&

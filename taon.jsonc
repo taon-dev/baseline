@@ -1,6 +1,7 @@
 {
   "type": "isomorphic-lib",
   "overrideNpmName": "@taon-dev/baseline",
+  "overrideMobileAppName": "Only Puppies",
   "packageJsonOverride": {
     "author": "Dfilipiak",
     "description": "Description for baseline. Hello world!",
