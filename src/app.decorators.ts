@@ -33,6 +33,9 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
     this.socialLogin.google.googleClientId =
       await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_CLIENT_ID;
 
+    this.socialLogin.google.googleIosClientId =
+      await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_CLIENT_ID_CAPACITOR_IOS;
+
     // TODO this is waiting for emails implementation
     this.linkSocialAccountEmail = true;
     console.log('Link social account by email is enabled');
@@ -79,7 +82,9 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
     } else {
       this.login.diableLoginByEmail = true;
     }
-    console.log(`Login by email is ${this.login.diableLoginByEmail ? 'disabled' : 'enabled'}`);
+    console.log(
+      `Login by email is ${this.login.diableLoginByEmail ? 'disabled' : 'enabled'}`,
+    );
     await super._();
     console.log('TaonSessionProviderDecorator initialization complete');
   }
