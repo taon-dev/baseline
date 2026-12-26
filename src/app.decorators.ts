@@ -29,12 +29,39 @@ const DEFAULT_EMAIL = 'darekf77@gmail.com';
 export class TaonSessionProviderDecorator extends TaonSessionProvider {
   async _() {
     console.log('Initializing TaonSessionProviderDecorator');
+
+    //#region enable google login
     this.socialLogin.google.enabled = true;
     this.socialLogin.google.googleClientId =
       await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_CLIENT_ID;
 
     this.socialLogin.google.googleIosClientId =
       await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_CLIENT_ID_CAPACITOR_IOS;
+    //#endregion
+
+    //#region enable apple login
+    this.socialLogin.apple.enabled = true;
+    this.socialLogin.apple.appleLoginBundleId =
+      await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_BUNDLE_ID;
+
+    this.socialLogin.apple.appleLoginServiceId =
+      await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_SERVICES_ID;
+
+    //#region @backend
+    this.socialLogin.apple.appleLoginKeyId =
+      await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_KEY_ID;
+
+    this.socialLogin.apple.appleLoginTeamId =
+      await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_TEAM_ID;
+
+    this.socialLogin.apple.appleLoginPrivateKey =
+      await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_PRIVATE_KEY();
+    //#endregion
+
+    //#endregion
+
+    // this.socialLogin.apple.appleClientIdCapacitoriOS =
+    //   await ENV_ANGULAR_NODE_APP.config.;
 
     // TODO this is waiting for emails implementation
     this.linkSocialAccountEmail = true;

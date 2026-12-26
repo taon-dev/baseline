@@ -72,6 +72,13 @@ const env = {
 
     GOOGLE_LOGIN_CLIENT_ID_CAPACITOR_IOS:
       '289576612173-ud7fq8euq5fm2oofqne5g7qumpjh3vi4.apps.googleusercontent.com',
+
+    APPLE_LOGIN_SERVICES_ID: 'dev.taon.onlypuppies.web',
+    APPLE_LOGIN_BUNDLE_ID: 'com.domain.example.baseline',
+    APPLE_LOGIN_KEY_ID: '9UTZ8TWUUG',
+    APPLE_LOGIN_TEAM_ID: '8GTEXE9TMA',
+    APPLE_LOGIN_PRIVATE_KEY: () =>
+      `$$$TAON_ENCRYPTED_START$$$v1:60000:qNO7+A536VX8aRvjIogzgA==:eCzuhaBwXeeGNz8X:5UtBL1SL5bDe/LFLE5Kj11a7UlW6fB5XW4xpDp1LazcMLYPdFl1WtXxfqj8mIJUaVPbOmPZ22dGcx3BqiHhhPEEzHE1UWun+1I0lbpKKO5Et5XzJCTCf4eYi4aIGgeoO4VzIVUpU+oS/X1gUJSGGTcJe96BuY8i8gxdMEHPVbvmY/e/1yvOyP3PO/pcgppPGv0qudmPxTvP4Hl4IDIniPNpFq145U1RYbRtch4gBNakj3EsPsNMfs4PCpr36SuhufKFle7urxz/aDBqwYGm1HnActozeSulD1VKmgVDocMeoxJwoAFhqjau987pyo57rxWc86u5TD7vgQzO389+Lrtc17iY+VOJtO9b9TNybTCoo$$$TAON_ENCRYPTED_END$$$`,
     /**
      * Cryptographically secure 256-bit access-token signing secret.
      *
