@@ -101,7 +101,7 @@
     },
     // #endregion
   ],
-  "appId": "com.domain.example.baseline",
+  "appId": "dev.taon.onlypuppies",
   "cloudFlareAccountSubdomain": "darekf77",
   "useMobileNativeCapacitor": true,
 }
