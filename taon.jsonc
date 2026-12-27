@@ -104,4 +104,26 @@
   "appId": "dev.taon.onlypuppies",
   "cloudFlareAccountSubdomain": "darekf77",
   "useMobileNativeCapacitor": true,
+  "includeOnlyCapacitorPlugins": [
+    // Authentication
+    "@capgo/capacitor-social-login",
+
+    // Application lifecycle
+    "@capacitor/app",
+    "@capacitor/browser",
+    "@capacitor/device",
+    "@capacitor/network",
+
+    // Native UI
+    "@capacitor/keyboard",
+    "@capacitor/splash-screen",
+    "@capacitor/status-bar",
+    "@capacitor/toast",
+
+    // Local storage
+    "@capacitor/preferences",
+
+    // Gameplay
+    "@capacitor/haptics",
+  ],
 }
