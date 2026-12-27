@@ -100,6 +100,7 @@ import {
   TaonBaseMigration,
   TaonContext,
   ClassHelpers,
+  ContextsEndpointStorage,
 } from 'taon/src';
 import { TaonBaseAngularService } from 'taon/src'; // @browser
 import { TaonAdminService, TaonAdmin } from 'taon/src'; // @browser
@@ -435,6 +436,16 @@ export const BaselineStartFunction = async (
   //#endregion
 
   await BaselineContext.initialize(startParams);
+
+  //#region @browser
+  const ContextsEndpointStorageInstance = ContextsEndpointStorage.Instance;
+
+  const endpoints = ContextsEndpointStorageInstance.arr || [];
+  await Promise.all(
+    endpoints.map(c => c.initControllersHook(ContextsEndpointStorageInstance)),
+  );
+  console.log(ContextsEndpointStorageInstance.SPECIAL_APP_READY_MESSAGE);
+  //#endregion
 
   //#region @backend
   //#region @esmRemove

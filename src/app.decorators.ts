@@ -28,30 +28,58 @@ const DEFAULT_EMAIL = 'darekf77@gmail.com';
 })
 export class TaonSessionProviderDecorator extends TaonSessionProvider {
   async _() {
-    console.log('Initializing TaonSessionProviderDecorator');
+    console.log('Initializing Taon Session Provider');
+
+    //#region login
+    this.linkSocialAccountEmail = true;
+    //#region enable google login
     this.socialLogin.google.enabled = true;
     this.socialLogin.google.googleClientId =
       await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_CLIENT_ID;
 
     this.socialLogin.google.googleIosClientId =
       await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_CLIENT_ID_CAPACITOR_IOS;
-
-    // TODO this is waiting for emails implementation
-    this.linkSocialAccountEmail = true;
-    console.log('Link social account by email is enabled');
     //#region @backend
     const googleSecret =
       await ENV_ANGULAR_NODE_APP.config.GOOGLE_LOGIN_SECRET();
     this.socialLogin.google.googleSecret = googleSecret;
-    console.log('Google secret is set');
+    //#endregion
+    //#endregion
+
+    //#region enable apple login
+    this.socialLogin.apple.enabled = true;
+    this.socialLogin.apple.appleLoginBundleId =
+      (await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_BUNDLE_ID) ||
+      'replace-with-bundle';
+
+    this.socialLogin.apple.appleLoginServiceId =
+      (await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_SERVICES_ID) ||
+      'replace-with-sevice-id';
+
+    //#region @backend
+    this.socialLogin.apple.appleLoginKeyId =
+      await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_KEY_ID;
+
+    this.socialLogin.apple.appleLoginTeamId =
+      await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_TEAM_ID;
+
+    this.socialLogin.apple.appleLoginPrivateKey =
+      await ENV_ANGULAR_NODE_APP.config.APPLE_LOGIN_PRIVATE_KEY();
+    //#endregion
+
+    // console.log(this.socialLogin.apple);
+
+    //#endregion
+    //#endregion
+
+    //#region super users, administrators & session tokens
+    //#region @backend
     this.superUsersEmails = [
       ...(
         (await ENV_ANGULAR_NODE_APP.config.TAON_SESSION_SUPER_USERS()) ||
         DEFAULT_EMAIL
       ).split(','),
     ];
-
-    console.log(`active super users  "${this.superUsersEmails.join(',')}" `);
 
     this.administratorsEmails = [
       ...(
@@ -60,33 +88,27 @@ export class TaonSessionProviderDecorator extends TaonSessionProvider {
       ).split(','),
     ];
 
-    console.log(
-      `always administrators'  "${this.administratorsEmails.join(',')}" `,
-    );
-
     this.cookies.ACCESS_TOKEN_SECRET =
       (await ENV_ANGULAR_NODE_APP.config.ACCESS_TOKEN_SECRET()) ||
       'ACCESS_TOKEN_SECRET-is-not-custom';
-    console.log('Access token secret is set');
+
     this.cookies.REFRESH_TOKEN_SECRET =
       (await ENV_ANGULAR_NODE_APP.config.REFRESH_TOKEN_SECRET()) ||
       'REFRESH_TOKEN_SECRET-is-not-custom';
-    console.log('Refresh token secret is set');
     //#endregion
-    console.log('Cookies secrets are set');
-    // console.log('is localhost', this.isLocalhost);
+    //#endregion
 
+    //#region disabled login by email
     if (this.isLocalhost) {
       this.login.defaultEmail = DEFAULT_EMAIL;
       this.login.diableLoginByEmail = false;
     } else {
       this.login.diableLoginByEmail = true;
     }
-    console.log(
-      `Login by email is ${this.login.diableLoginByEmail ? 'disabled' : 'enabled'}`,
-    );
+    //#endregion
+
     await super._();
-    console.log('TaonSessionProviderDecorator initialization complete');
+    console.log('Taon Session Initialization Complete');
   }
 }
 //#endregion
