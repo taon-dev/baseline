@@ -199,6 +199,7 @@
     "native/ios/App/CapApp-SPM/.build/": true,
     "native/ios/App/build/": true,
     "native/ios/DerivedData/": true,
+    "**/node_modules": true,
     "capacitor.config.ts": true
   }
 }

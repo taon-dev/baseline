@@ -313,6 +313,25 @@ export const BaselineClientRoutes: Routes = [
       ),
   },
   {
+    path: 'privacy-policy',
+    loadChildren: () =>
+      import('./app/law/privacy-policy/privacy-policy.routes').then(
+        m => m.PrivacyPolicyRoutes,
+      ),
+  },
+  {
+    path: 'support',
+    loadChildren: () =>
+      import('./app/law/support/support.routes').then(m => m.SupportRoutes),
+  },
+  {
+    path: 'terms-of-service',
+    loadChildren: () =>
+      import('./app/law/terms-of-service/terms-of-service.routes').then(
+        m => m.TermsOfServiceRoutes,
+      ),
+  },
+  {
     path: 'play',
     loadChildren: () =>
       import('./app/play-page/play-page.routes').then(m => m.PlayPageRoutes),
