@@ -120,10 +120,15 @@
   </div>
 </taon-simple-layout>
 
-<footer
-  class="text-center p-4 w-full select-none"
-  (click)="taonAdminService.enableDeveloperIf5Timetap()">
-  {{ t.gettext('Copyright') }} <strong>Agency.Taon.Dev</strong>
+<footer class="text-center p-4 w-full select-none">
+  {{ t.gettext('Copyright') }}
+  <a
+    href="https://agency.taon.dev"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="text-inherit no-underline outline-none">
+    <strong>Agency.Taon.Dev</strong>
+  </a>
   {{ year }}
 </footer>
 }
