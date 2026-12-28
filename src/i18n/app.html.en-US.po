@@ -17,6 +17,6 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: src/app.html:126
+#: src/app.html:124
 msgid "Copyright"
 msgstr ""
