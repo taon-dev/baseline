@@ -1,0 +1,122 @@
+.puppy-page {
+  --ink: #26233d;
+  --link: #164fa3;
+  --line: #dfdfeb;
+  --panel: #fff1f7;
+  --paper: #fff;
+  --berry: #982054;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 36px);
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1rem/1.7 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.puppy-page header {
+  padding: clamp(18px, 4vw, 32px);
+  background: var(--panel);
+  border-radius: 22px;
+}
+.puppy-page .brand {
+  color: var(--berry);
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+.puppy-page h1,
+.puppy-page h2 {
+  margin: 0 0 12px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.puppy-page h1 {
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+.puppy-page h2 {
+  font-size: 1.35rem;
+}
+.puppy-page p {
+  margin: 0.75em 0;
+}
+.puppy-page p:last-child {
+  margin-bottom: 0;
+}
+.puppy-page section,
+.puppy-page footer {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 28px;
+  scroll-margin-top: 6rem;
+}
+.puppy-page header + section {
+  border: 0;
+  padding-top: 0;
+}
+.puppy-page a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+.puppy-page a:hover {
+  text-decoration-thickness: 2px;
+}
+.puppy-page :focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+}
+.puppy-page .contact {
+  display: inline-block;
+  margin: 6px 0 16px;
+  padding: 11px 22px;
+  border-radius: 30px;
+  background: #983163;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+.puppy-page .contact:hover {
+  background: #77224b;
+}
+.puppy-page address {
+  font-style: normal;
+}
+.puppy-page details {
+  border-bottom: 1px solid var(--line);
+}
+.puppy-page summary {
+  cursor: pointer;
+  padding: 15px 0;
+  font-weight: 650;
+}
+.puppy-page summary::marker {
+  color: var(--berry);
+}
+.puppy-page details p {
+  padding-bottom: 16px;
+}
+.puppy-page ul {
+  list-style: disc;
+  padding-left: 1.35rem;
+}
+.puppy-page li + li {
+  margin-top: 6px;
+}
+.puppy-page footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+@media (prefers-color-scheme: dark) {
+  .puppy-page {
+    --ink: #f5effa;
+    --link: #9dcaff;
+    --line: #484358;
+    --panel: #382437;
+    --paper: #1c1926;
+    --berry: #ffadd3;
+  }
+}
