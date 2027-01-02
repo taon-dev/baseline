@@ -58,9 +58,9 @@
     <!-- <h1 class="ml-4 text-blue-200 text-4xl">Taon Baseline</h1> -->
     <a
       class="flex flex-row cursor-pointer header-only-hams mr-2"
-      routerLink="/"
+      [routerLink]="['/', { outlets: { primary: [] } }]"
       routerLinkActive="active-home"
-      [routerLinkActiveOptions]="{ exact: true }">
+      [routerLinkActiveOptions]="{ exact: false }">
       <img
         class="flex items-center justify-center rounded header-image-only-pups"
         src="/src/assets/shared/images/image.png"
